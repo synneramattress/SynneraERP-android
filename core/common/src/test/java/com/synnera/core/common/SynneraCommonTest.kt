@@ -1,6 +1,9 @@
 package com.synnera.core.common
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SynneraCommonTest {
@@ -16,5 +19,23 @@ class SynneraCommonTest {
         assertEquals(SynneraEnvironment.TEST, SynneraEnvironment.fromKey("TEST"))
         assertEquals(SynneraEnvironment.MAIN, SynneraEnvironment.fromKey("main"))
         assertEquals(SynneraEnvironment.MAIN, SynneraEnvironment.fromKey("prod"))
+    }
+
+    @Test
+    fun `SynneraResult represents Loading, Success, and Error states cleanly`() {
+        val loading: SynneraResult<Int> = SynneraResult.Loading
+        assertTrue(loading.isLoading)
+        assertFalse(loading.isSuccess)
+        assertNull(loading.dataOrNull())
+
+        val success: SynneraResult<Int> = SynneraResult.Success(42)
+        assertTrue(success.isSuccess)
+        assertEquals(42, success.dataOrNull())
+        assertEquals(SynneraResult.Success("42"), success.map { it.toString() })
+
+        val error: SynneraResult<Int> = SynneraResult.Error(message = "Network unavailable")
+        assertTrue(error.isError)
+        assertNull(error.dataOrNull())
+        assertEquals(error, error.map { it.toString() })
     }
 }

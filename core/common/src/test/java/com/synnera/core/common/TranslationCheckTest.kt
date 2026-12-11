@@ -48,7 +48,16 @@ class TranslationCheckTest {
             "apps/sales/src/envTest/res",
             "apps/employee/src/envMain/res",
             "apps/employee/src/envTest/res",
-        )
+        ) + listOf(
+            "core/domain/src/main/res",
+            "core/data/src/main/res",
+            "core/designsystem/src/main/res",
+        ).filter { path ->
+            val dir = File(root, path)
+            File(dir, "values/strings.xml").exists() ||
+                File(dir, "values-hi/strings.xml").exists() ||
+                File(dir, "values-gu/strings.xml").exists()
+        }
 
         for (resPath in resourceSets) {
             val resDir = File(root, resPath)

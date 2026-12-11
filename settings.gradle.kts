@@ -24,8 +24,11 @@ dependencyResolutionManagement {
 
 rootProject.name = "Synnera"
 
-// Shared foundation library
+// Shared core modules
 include(":core:common")
+include(":core:domain")
+include(":core:data")
+include(":core:designsystem")
 
 // Four independent Synnera ERP Android applications
 include(":apps:party")

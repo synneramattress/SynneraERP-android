@@ -1,19 +1,24 @@
-# Synnera Native Android Foundation
+# Synnera Native Android
 
-Multi-module Kotlin + Jetpack Compose + Material 3 foundation for the four native Android applications of **Synnera Mattress LLP**.
+Multi-module Kotlin + Jetpack Compose + Material 3 codebase for the four native Android applications of **Synnera Mattress LLP**.
+
+For detailed architecture rules, dependency boundaries, package conventions, and step-by-step instructions for adding new features, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
 ## Project Structure
 
 | Module | Application ID (Main) | Application ID (Test) | Purpose |
 | :--- | :--- | :--- | :--- |
-| `:core:common` | — (library) | — | Shared Kotlin utilities, placeholder Compose screen, and EN / HI / GU strings |
+| `:core:common` | — (Android library) | — | Shared utilities, `SynneraResult` state type, placeholder Compose screen, and EN / HI / GU strings |
+| `:core:domain` | — (Kotlin/JVM library) | — | Pure Kotlin business models, rules, repository interfaces, and use cases (no Android/Firebase/Compose) |
+| `:core:data` | — (Android library) | — | Repository implementations and data access (Firebase/local storage in later parts) |
+| `:core:designsystem` | — (Android library) | — | Synnera theme and reusable Compose components (built in Part 1.3) |
 | `:apps:party` | `com.synnera.party` | `com.synnera.party.test` | Synnera Party app |
 | `:apps:admin` | `com.synnera.admin` | `com.synnera.admin.test` | Synnera Admin app |
 | `:apps:sales` | `com.synnera.sales` | `com.synnera.sales.test` | Synnera Sales app |
 | `:apps:employee` | `com.synnera.employee` | `com.synnera.employee.test` | Synnera Employee app |
 | `:app` | `com.aistudio.synnera.hubxqk` | — | AI Studio preview host module |
 
-Every app module depends only on `:core:common`. Apps never depend on each other.
+Apps may depend only on `:core:*` modules and never on each other. Core modules never depend on apps. See [ARCHITECTURE.md](ARCHITECTURE.md) for the exact dependency rules.
 
 ## Test and Main Environments
 
@@ -36,11 +41,11 @@ Test builds are signed with the fixed keystore at `signing/synnera-test.jks` (al
   -PSYNNERA_TEST_KEY_PASSWORD="<key-password>"
 ```
 
-## Languages
+## Languages & Automatic Checks
 
 All user-facing text is provided in:
 - English (`values/strings.xml`)
 - Hindi (`values-hi/strings.xml`)
 - Gujarati (`values-gu/strings.xml`)
 
-Run `./gradlew :core:common:testDebugUnitTest` to execute the unit tests and translation completeness check.
+Run `./gradlew testDebugUnitTest` to execute all unit tests, the translation completeness check, and the automatic module boundary check.
