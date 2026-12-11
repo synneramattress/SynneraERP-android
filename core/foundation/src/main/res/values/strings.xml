@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="foundation_phase_badge">Phase 1.1</string>
+    <string name="foundation_section_identity_title">Application Target Identity</string>
+    <string name="foundation_section_identity_subtitle">Independent installable Android target configuration</string>
+    <string name="foundation_label_target_app">Application</string>
+    <string name="foundation_label_application_id">Application ID</string>
+    <string name="foundation_label_gradle_module">Gradle Module</string>
+    <string name="foundation_label_audience">Audience Scope</string>
+    <string name="foundation_label_version">Build Version</string>
+    <string name="foundation_label_build_type">Build Variant</string>
+    <string name="foundation_build_debug">Debug</string>
+    <string name="foundation_build_release">Release</string>
+
+    <string name="foundation_section_modules_title">Shared Architecture Modules</string>
+    <string name="foundation_section_modules_subtitle">Single-source libraries linked by all four Synnera apps</string>
+    <string name="foundation_badge_linked">Linked</string>
+    <string name="foundation_badge_deferred">Deferred</string>
+
+    <string name="foundation_section_backend_title">Backend Integration Boundaries</string>
+    <string name="foundation_section_backend_subtitle">Prepared contracts for existing Synnera ERP infrastructure</string>
+    <string name="foundation_backend_notice">No Firebase project, Firestore database, or ImageKit credentials are provisioned in Phase 1.1. Integration will connect to the existing Synnera backend in subsequent phases.</string>
+
+    <string name="foundation_section_brand_title">Synnera Brand System</string>
+    <string name="foundation_section_brand_subtitle">Shared Material 3 tokens and typography across all targets</string>
+    <string name="foundation_swatch_purple_label">Primary Purple</string>
+    <string name="foundation_swatch_gold_label">Brand Gold</string>
+    <string name="foundation_typography_sample_title">Playfair Display &amp; Plus Jakarta Sans</string>
+    <string name="foundation_typography_sample_body">Shared typography and 8dp spatial grid active across Synnera Party, Admin, Sales, and Employee.</string>
+</resources>

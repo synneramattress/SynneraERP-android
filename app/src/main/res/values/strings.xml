@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Synnera</string>
+    <string name="preview_host_bar_title">Foundation Target Preview</string>
+    <string name="preview_host_bar_subtitle">Inspect all four independent Synnera apps</string>
+    <string name="nav_party">Party</string>
+    <string name="nav_admin">Admin</string>
+    <string name="nav_sales">Sales</string>
+    <string name="nav_employee">Employee</string>
+</resources>

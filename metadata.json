@@ -1,0 +1,6 @@
+{
+  "name": "Synnera",
+  "description": "Synnera Mattress LLP native Android multi-module foundation for Synnera Party, Synnera Admin, Synnera Sales, and Synnera Employee.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
