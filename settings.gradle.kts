@@ -24,16 +24,14 @@ dependencyResolutionManagement {
 
 rootProject.name = "Synnera"
 
-// Shared core modules (reusable across all four Synnera applications)
-include(":core:utilities")
-include(":core:designsystem")
-include(":core:foundation")
+// Shared foundation library
+include(":core:common")
 
-// AI Studio streaming preview host module
+// Four independent Synnera ERP Android applications
+include(":apps:party")
+include(":apps:admin")
+include(":apps:sales")
+include(":apps:employee")
+
+// AI Studio preview host module
 include(":app")
-
-// Four independent Synnera ERP Android application targets
-include(":app-party")
-include(":app-admin")
-include(":app-sales")
-include(":app-employee")

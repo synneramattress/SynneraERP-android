@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="foundation_status_ready">Foundation ready</string>
+    <string name="label_environment">Environment</string>
+    <string name="environment_test">Test</string>
+    <string name="environment_main">Main</string>
+    <string name="label_version_name">Version name</string>
+    <string name="label_version_code">Version code</string>
+    <string name="label_application_id">Application ID</string>
+</resources>

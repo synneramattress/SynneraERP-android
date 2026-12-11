@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="foundation_status_ready">ફાઉન્ડેશન તૈયાર છે</string>
+    <string name="label_environment">પર્યાવરણ</string>
+    <string name="environment_test">ટેસ્ટ</string>
+    <string name="environment_main">મેઇન</string>
+    <string name="label_version_name">આવૃત્તિ નામ</string>
+    <string name="label_version_code">આવૃત્તિ કોડ</string>
+    <string name="label_application_id">એપ્લિકેશન આઈડી</string>
+</resources>
