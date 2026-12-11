@@ -37,8 +37,8 @@ class TranslationCheckTest {
     @Test
     fun allModulesHaveCompleteNonDuplicateEnglishHindiAndGujaratiTranslations() {
         val root = findProjectRoot()
-        val resourceSets = listOf(
-            "core/common/src/main/res",
+        val requiredResourceSets = listOf(
+            "core/designsystem/src/main/res",
             "app/src/main/res",
             "apps/party/src/envMain/res",
             "apps/party/src/envTest/res",
@@ -48,10 +48,12 @@ class TranslationCheckTest {
             "apps/sales/src/envTest/res",
             "apps/employee/src/envMain/res",
             "apps/employee/src/envTest/res",
-        ) + listOf(
+        )
+
+        val optionalResourceSets = listOf(
+            "core/common/src/main/res",
             "core/domain/src/main/res",
             "core/data/src/main/res",
-            "core/designsystem/src/main/res",
         ).filter { path ->
             val dir = File(root, path)
             File(dir, "values/strings.xml").exists() ||
@@ -59,7 +61,7 @@ class TranslationCheckTest {
                 File(dir, "values-gu/strings.xml").exists()
         }
 
-        for (resPath in resourceSets) {
+        for (resPath in requiredResourceSets + optionalResourceSets) {
             val resDir = File(root, resPath)
             val enEntries = parseStringsXml(File(resDir, "values/strings.xml"))
             val hiEntries = parseStringsXml(File(resDir, "values-hi/strings.xml"))
@@ -83,6 +85,20 @@ class TranslationCheckTest {
     }
 
     @Test
+    fun brandTaglineRemainsOfficialEnglishAcrossAllLocales() {
+        val root = findProjectRoot()
+        val designSystemRes = File(root, "core/designsystem/src/main/res")
+        for (localeFolder in listOf("values", "values-hi", "values-gu")) {
+            val entries = parseStringsXml(File(designSystemRes, "$localeFolder/strings.xml")).toMap()
+            assertEquals(
+                "Official tagline must stay untranslated English in $localeFolder/strings.xml",
+                "Let your Life Flow",
+                entries["brand_tagline"],
+            )
+        }
+    }
+
+    @Test
     fun appModulesDoNotDependOnEachOther() {
         val root = findProjectRoot()
         val appNames = listOf("party", "admin", "sales", "employee")
@@ -90,7 +106,7 @@ class TranslationCheckTest {
             val buildFile = File(root, "apps/$app/build.gradle.kts")
             assertTrue("Missing ${buildFile.path}", buildFile.exists())
             val content = buildFile.readText()
-            assertTrue("$app must depend on :core:common", content.contains("project(\":core:common\")"))
+            assertTrue("$app must depend on :core:designsystem", content.contains("project(\":core:designsystem\")"))
             for (other in appNames) {
                 assertFalse(
                     "$app must not depend on :apps:$other",

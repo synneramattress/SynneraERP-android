@@ -1,5 +1,13 @@
 package com.synnera.core.common
 
+import com.synnera.core.domain.SynneraEnvironment
+import com.synnera.core.domain.SynneraResult
+import com.synnera.core.domain.SynneraVersionFormatter
+import com.synnera.core.domain.dataOrNull
+import com.synnera.core.domain.isError
+import com.synnera.core.domain.isLoading
+import com.synnera.core.domain.isSuccess
+import com.synnera.core.domain.map
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -10,7 +18,7 @@ class SynneraCommonTest {
 
     @Test
     fun `formatVersionSummary formats version name and version code`() {
-        assertEquals("v0.1.0 (1)", SynneraVersionFormatter.formatVersionSummary("0.1.0", 1))
+        assertEquals("v0.1.3 (3)", SynneraVersionFormatter.formatVersionSummary("0.1.3", 3))
     }
 
     @Test

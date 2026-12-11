@@ -8,12 +8,16 @@ import java.io.File
 /**
  * Automatic architecture & module boundary checks enforced on every `./gradlew testDebugUnitTest`.
  *
- * Fails the build if:
- * 1. Any :core:* module depends on an :apps:* module or :app.
- * 2. Any :apps:* module depends on another :apps:* module or :app.
- * 3. Any circular dependency exists in the Gradle module graph.
- * 4. :core:domain has any Android, Firebase, or Compose plugin, dependency, or source import.
- * 5. Any source file imports a package belonging to a module it is not allowed to depend on.
+ * Enforced rules (updated in Phase 1, Part 1.3):
+ * 1. :core:domain is pure Kotlin/JVM and depends on NO other project module (no Android/Firebase/Compose).
+ * 2. :core:common may depend only on :core:domain.
+ * 3. :core:data may depend only on :core:domain and :core:common.
+ * 4. :core:designsystem may depend only on :core:domain and :core:common.
+ * 5. Any :core:* module must never depend on any :apps:* module or :app.
+ * 6. Any :apps:* module may depend only on :core:* modules (never on another app or :app).
+ * 7. Zero circular dependencies exist in the module graph.
+ * 8. No source file imports a package belonging to a module it is not allowed to depend on.
+ * 9. No app module (:apps:*) defines its own Material ColorScheme or Typography (brand styling lives in :core:designsystem).
  */
 class ArchitectureBoundaryTest {
 
@@ -32,10 +36,10 @@ class ArchitectureBoundaryTest {
     )
 
     private val allowedProjectDependencies: Map<String, Set<String>> = mapOf(
-        ":core:common" to emptySet(),
-        ":core:domain" to setOf(":core:common"),
+        ":core:domain" to emptySet(),
+        ":core:common" to setOf(":core:domain"),
         ":core:data" to setOf(":core:domain", ":core:common"),
-        ":core:designsystem" to setOf(":core:common"),
+        ":core:designsystem" to setOf(":core:domain", ":core:common"),
         ":apps:party" to expectedCoreModules,
         ":apps:admin" to expectedCoreModules,
         ":apps:sales" to expectedCoreModules,
@@ -95,7 +99,7 @@ class ArchitectureBoundaryTest {
         val srcDir = File(moduleDir, "src")
         if (!srcDir.exists()) return emptyList()
         return srcDir.listFiles()
-            ?.filter { it.isDirectory && !it.name.contains("test", ignoreCase = true) || it.name == "envTest" }
+            ?.filter { it.isDirectory && (!it.name.contains("test", ignoreCase = true) || it.name == "envTest") }
             ?.flatMap { variantDir ->
                 variantDir.walkTopDown()
                     .filter { it.isFile && (it.extension == "kt" || it.extension == "java") }
@@ -195,10 +199,11 @@ class ArchitectureBoundaryTest {
             "firebase",
             "compose",
             "android {",
+            "project(",
         )
         for (token in forbiddenGradleTokens) {
             assertFalse(
-                ":core:domain build.gradle.kts must remain pure Kotlin/JVM and must not reference '$token'",
+                ":core:domain build.gradle.kts must remain pure Kotlin/JVM with no project/Android deps and must not reference '$token'",
                 buildContent.contains(token, ignoreCase = true),
             )
         }
@@ -256,6 +261,25 @@ class ArchitectureBoundaryTest {
                         targetModule in declaredDeps,
                     )
                 }
+            }
+        }
+    }
+
+    @Test
+    fun appsDoNotDefineCustomColorSchemesOrTypography() {
+        val root = findProjectRoot()
+        for (appModule in expectedAppModules) {
+            val sourceFiles = collectMainSourceFiles(moduleDirectory(root, appModule))
+            for (file in sourceFiles) {
+                val content = stripComments(file.readText())
+                assertFalse(
+                    "Design boundary violation in ${file.relativeTo(root)}: app must use SynneraTheme instead of defining its own ColorScheme",
+                    content.contains("lightColorScheme(") || content.contains("darkColorScheme("),
+                )
+                assertFalse(
+                    "Design boundary violation in ${file.relativeTo(root)}: app must use SynneraTheme instead of defining its own Typography",
+                    content.contains("Typography("),
+                )
             }
         }
     }

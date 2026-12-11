@@ -1,4 +1,4 @@
-package com.synnera.core.common
+package com.synnera.core.domain
 
 /**
  * Build environment matching Synnera's two Firebase projects (Test and Main).

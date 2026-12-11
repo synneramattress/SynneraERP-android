@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="brand_tagline">Let your Life Flow</string>
     <string name="foundation_status_ready">फ़ाउंडेशन तैयार है</string>
     <string name="label_environment">पर्यावरण</string>
     <string name="environment_test">टेस्ट</string>

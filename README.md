@@ -1,17 +1,17 @@
 # Synnera Native Android
 
-Multi-module Kotlin + Jetpack Compose + Material 3 codebase for the four native Android applications of **Synnera Mattress LLP**.
+Multi-module Kotlin + Jetpack Compose + Material 3 codebase for the four native Android applications of **Synnera Mattress LLP** (*"Let your Life Flow"*).
 
-For detailed architecture rules, dependency boundaries, package conventions, and step-by-step instructions for adding new features, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
+For detailed architecture rules, dependency boundaries, design tokens, package conventions, and step-by-step instructions for adding new features, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
 ## Project Structure
 
 | Module | Application ID (Main) | Application ID (Test) | Purpose |
 | :--- | :--- | :--- | :--- |
-| `:core:common` | — (Android library) | — | Shared utilities, `SynneraResult` state type, placeholder Compose screen, and EN / HI / GU strings |
-| `:core:domain` | — (Kotlin/JVM library) | — | Pure Kotlin business models, rules, repository interfaces, and use cases (no Android/Firebase/Compose) |
-| `:core:data` | — (Android library) | — | Repository implementations and data access (Firebase/local storage in later parts) |
-| `:core:designsystem` | — (Android library) | — | Synnera theme and reusable Compose components (built in Part 1.3) |
+| `:core:domain` | — (Kotlin/JVM library) | — | Pure Kotlin shared types (`SynneraResult`, `SynneraAppInfo`), future business models, repository interfaces, and use cases (no Android/Firebase/Compose) |
+| `:core:common` | — (Android library) | — | Android-specific shared helpers, base manifest theme, and automated boundary/translation tests |
+| `:core:data` | — (Android library) | — | Future repository implementations and data access (Firebase/local storage in later parts) |
+| `:core:designsystem` | — (Android library) | — | Synnera brand theme (`SynneraTheme`: Light/Dark/System, `#330066` purple, `#FFD700` gold), design tokens, placeholder screen, and EN / HI / GU strings |
 | `:apps:party` | `com.synnera.party` | `com.synnera.party.test` | Synnera Party app |
 | `:apps:admin` | `com.synnera.admin` | `com.synnera.admin.test` | Synnera Admin app |
 | `:apps:sales` | `com.synnera.sales` | `com.synnera.sales.test` | Synnera Sales app |
@@ -48,4 +48,4 @@ All user-facing text is provided in:
 - Hindi (`values-hi/strings.xml`)
 - Gujarati (`values-gu/strings.xml`)
 
-Run `./gradlew testDebugUnitTest` to execute all unit tests, the translation completeness check, and the automatic module boundary check.
+Run `./gradlew testDebugUnitTest` to execute all unit tests (theme, WCAG contrast, translation completeness, and module boundary checks).

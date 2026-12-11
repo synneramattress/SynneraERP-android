@@ -4,9 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.synnera.core.common.FoundationPlaceholderScreen
-import com.synnera.core.common.SynneraAppInfo
-import com.synnera.core.common.SynneraEnvironment
+import com.synnera.core.designsystem.FoundationPlaceholderScreen
+import com.synnera.core.designsystem.theme.SynneraTheme
+import com.synnera.core.domain.SynneraAppInfo
+import com.synnera.core.domain.SynneraEnvironment
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +21,9 @@ class MainActivity : ComponentActivity() {
             versionCode = BuildConfig.VERSION_CODE,
         )
         setContent {
-            FoundationPlaceholderScreen(appInfo = appInfo)
+            SynneraTheme {
+                FoundationPlaceholderScreen(appInfo = appInfo)
+            }
         }
     }
 }

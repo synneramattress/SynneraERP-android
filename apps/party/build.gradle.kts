@@ -11,8 +11,8 @@ android {
     applicationId = "com.synnera.party"
     minSdk = 26
     targetSdk = 36
-    versionCode = 2
-    versionName = "0.1.2"
+    versionCode = 3
+    versionName = "0.1.3"
   }
 
   val testKeystoreFile = rootProject.file("signing/synnera-test.jks")
@@ -74,7 +74,9 @@ android {
 }
 
 dependencies {
+  implementation(project(":core:domain"))
   implementation(project(":core:common"))
+  implementation(project(":core:designsystem"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.activity.compose)
 }

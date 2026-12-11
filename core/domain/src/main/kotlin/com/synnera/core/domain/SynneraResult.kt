@@ -1,10 +1,10 @@
-package com.synnera.core.common
+package com.synnera.core.domain
 
 /**
  * Shared one-way state and operation result type used across all Synnera applications.
  *
- * Represents loading, successful data, or an error in a single consistent structure so
- * features do not invent duplicate result or loading wrappers.
+ * Lives in :core:domain (pure Kotlin/JVM) so domain use cases, repositories, data sources,
+ * and UI ViewModels can all share the exact same Loading / Success / Error contract.
  */
 sealed interface SynneraResult<out T> {
 

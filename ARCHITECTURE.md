@@ -8,10 +8,10 @@ This document defines the module structure, boundaries, and working rules for al
 
 | Module | Type | Responsibility |
 | :--- | :--- | :--- |
-| `:core:common` | Android library | Shared small utilities (`SynneraAppInfo`, `SynneraEnvironment`, `SynneraVersionFormatter`), shared loading/error/success type (`SynneraResult`), and shared base strings. |
-| `:core:domain` | Pure Kotlin / JVM library | Future business models, business rules, repository **interfaces**, and use cases. Zero Android, Compose, or Firebase code. |
+| `:core:domain` | Pure Kotlin / JVM library | Shared pure-Kotlin types (`SynneraResult`, `SynneraAppInfo`, `SynneraEnvironment`, `SynneraVersionFormatter`), plus future business models, business rules, repository **interfaces**, and use cases. Zero Android, Compose, or Firebase code. |
+| `:core:common` | Android library | Shared Android-specific helpers, base manifest theme (`Theme.Synnera`), and architecture/translation tests. |
 | `:core:data` | Android library | Future repository **implementations**, Firebase / Firestore data access, and local storage. |
-| `:core:designsystem` | Android library | Future Synnera brand theme (colors, typography, shapes) and reusable Compose UI components (built in Part 1.3). |
+| `:core:designsystem` | Android library | Official Synnera brand theme (`SynneraTheme`, Light/Dark/System modes, `#330066` purple, `#FFD700` gold, `SynneraExtendedColors`, spacing, shapes, system-font typography), shared placeholder screen, and future reusable Compose components (Part 1.4). |
 | `:apps:party` | Android app | Synnera Party app (`com.synnera.party` / `com.synnera.party.test`). |
 | `:apps:admin` | Android app | Synnera Admin app (`com.synnera.admin` / `com.synnera.admin.test`). |
 | `:apps:sales` | Android app | Synnera Sales app (`com.synnera.sales` / `com.synnera.sales.test`). |
@@ -24,15 +24,13 @@ This document defines the module structure, boundaries, and working rules for al
 
 1. **Apps depend on Core only:** `:apps:party`, `:apps:admin`, `:apps:sales`, and `:apps:employee` may depend only on `:core:*` modules. **Apps must never depend on each other.**
 2. **Core never depends on Apps:** No `:core:*` module may depend on `:apps:*` or `:app`.
-3. **One-way Core direction:**
-   - `:core:common` depends on **no** other project modules.
-   - `:core:domain` may depend **only** on `:core:common` (and **nothing** from Android, Compose, or Firebase).*
+3. **One-way Core direction (updated in Part 1.3):**
+   - `:core:domain` depends on **no** other project modules (and **nothing** from Android, Compose, or Firebase).
+   - `:core:common` may depend **only** on `:core:domain`.
    - `:core:data` may depend **only** on `:core:domain` and `:core:common`.
-   - `:core:designsystem` may depend **only** on `:core:common`.
+   - `:core:designsystem` may depend **only** on `:core:domain` and `:core:common`.
 4. **No circular dependencies:** Module A may never depend on Module B if B (directly or indirectly) depends on A.
-5. **Write shared code once:** Shared infrastructure lives in `:core:*` and is never copy-pasted into individual apps. Each app wires only the pieces it needs inside its own module.
-
-*\*Note on `:core:domain` -> `:core:common`: `:core:domain` is a pure Kotlin/JVM module with zero dependencies in Part 1.2. Because `:core:common` currently still holds Part 1.1's placeholder Compose screen and Android resources, `:core:domain` will link to pure Kotlin common types once the UI/resources move to `:core:designsystem` in Part 1.3.*
+5. **Write shared code once:** Brand colors, typography, shapes, spacing, and shared infrastructure live in `:core:*` and are never duplicated inside individual apps. No app may define its own `ColorScheme` or `Typography`.
 
 These rules are verified automatically on every `./gradlew testDebugUnitTest` run by `ArchitectureBoundaryTest`.
 
@@ -48,7 +46,13 @@ Compose Screen (UI) -> ViewModel -> UseCase / Repository Interface (:core:domain
 ```
 
 - UI displays state from the ViewModel and sends user actions up to the ViewModel.
-- Errors and loading states use the single shared `SynneraResult<T>` type in `:core:common` (`Loading`, `Success`, `Error`).
+- Errors and loading states use the single shared `SynneraResult<T>` type in `:core:domain` (`Loading`, `Success`, `Error`).
+
+### Design System & Theme Rule
+- Every app wraps its UI in `SynneraTheme(mode = SynneraThemeMode.SYSTEM)`.
+- Fixed Synnera brand colors (`#330066` purple and `#FFD700` gold) — no Android dynamic colors.
+- System font only (no bundled custom font files).
+- Contrast ratios are tested automatically by `SynneraContrastTest` (>= 4.5:1 for normal text, >= 3.0:1 for large text/UI chrome in both Light and Dark).
 
 ### Package Layout Inside Every App
 Inside each `:apps:<app>` module:
@@ -71,15 +75,15 @@ No DI library is added in Phase 1. For **Part 2.1** (when Firebase and repositor
 
 ## 4. How to Add a New Feature (Step by Step)
 
-1. **Define models and contract in `:core:domain`:** Add pure Kotlin data models, business rules, repository interface, and use case.
+1. **Define models and contract in `:core:domain`:** Add pure Kotlin data models, business rules, repository interface, and use case using `SynneraResult`.
 2. **Implement data access in `:core:data`:** Implement the repository interface (Firebase / local storage) and return `SynneraResult`.
-3. **Add shared UI pieces in `:core:designsystem` (if reused across apps):** Keep app-specific layouts inside the app.
+3. **Add shared UI pieces in `:core:designsystem` (if reused across apps):** Keep app-specific layouts inside the app, styled with `SynneraTheme`.
 4. **Build the feature inside `:apps:<app>`:**
    - Create `com.synnera.<app>.feature.<featureName>.viewmodel` (ViewModel exposing state using `SynneraResult`).
    - Create `com.synnera.<app>.feature.<featureName>.ui` (Compose screen reading state and string resources).
    - Register the screen route in `com.synnera.<app>.navigation`.
-5. **Add all translations:** Put every visible string in `values/strings.xml` (English), `values-hi/strings.xml` (Hindi), and `values-gu/strings.xml` (Gujarati).
-6. **Verify automatically:** Run `./gradlew testDebugUnitTest` (runs unit tests, translation checks, and architecture boundary checks).
+5. **Add all translations:** Put every visible string in `values/strings.xml` (English), `values-hi/strings.xml` (Hindi), and `values-gu/strings.xml` (Gujarati). Official brand names and the tagline *"Let your Life Flow"* stay untranslated English.
+6. **Verify automatically:** Run `./gradlew testDebugUnitTest` (runs theme, contrast, unit, translation, and architecture boundary tests).
 
 ---
 
