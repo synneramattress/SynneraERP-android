@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Synnera Party (Test)</string>
+    <string name="party_test_security_check_entry">Security check (Test only)</string>
+    <string name="party_test_security_check_title">Security check</string>
+    <string name="party_test_security_check_badge_test_only">Test only</string>
+    <string name="party_test_security_check_subtitle">Read-only server checks verifying deployed Firestore security rules. No document contents are shown or stored.</string>
+    <string name="party_test_security_check_running">Running security checks…</string>
+    <string name="party_test_security_check_summary_all_passed">All %1$d checks passed</string>
+    <string name="party_test_security_check_summary_one_attention">1 check needs attention</string>
+    <string name="party_test_security_check_summary_many_attention">%1$d checks need attention</string>
+    <string name="party_test_security_check_action_run_again">Run again</string>
+    <string name="party_test_security_check_status_pass">PASS</string>
+    <string name="party_test_security_check_status_fail">FAIL</string>
+    <string name="party_test_security_check_status_error">ERROR</string>
+    <string name="party_test_security_check_label_expected">Expected</string>
+    <string name="party_test_security_check_label_actual">Actual</string>
+    <string name="party_test_security_check_value_allowed">Allowed</string>
+    <string name="party_test_security_check_value_denied">Denied</string>
+    <string name="party_test_security_check_value_network_error">Network error</string>
+    <string name="party_test_security_check_value_other_error">Error</string>
+    <string name="party_test_security_check_detail_unexpected_allowed">Server allowed access that should be denied.</string>
+    <string name="party_test_security_check_detail_unexpected_denied">Server denied access that should be allowed.</string>
+    <string name="party_test_security_check_detail_network_error">Could not reach the server. Check internet and tap Run again.</string>
+    <string name="party_test_security_check_detail_other_error">Unexpected error while checking this rule.</string>
 </resources>

@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">सिनेरा पार्टी (टेस्ट)</string>
+    <string name="party_test_security_check_entry">सुरक्षा जांच (केवल टेस्ट)</string>
+    <string name="party_test_security_check_title">सुरक्षा जांच</string>
+    <string name="party_test_security_check_badge_test_only">केवल टेस्ट</string>
+    <string name="party_test_security_check_subtitle">केवल पढ़ने योग्य सर्वर जांच जो Firestore सुरक्षा नियमों की पुष्टि करती है। कोई दस्तावेज़ सामग्री नहीं दिखाई या सहेजी जाती।</string>
+    <string name="party_test_security_check_running">सुरक्षा जांच चल रही है…</string>
+    <string name="party_test_security_check_summary_all_passed">सभी %1$d जांच सफल रहीं</string>
+    <string name="party_test_security_check_summary_one_attention">1 जांच पर ध्यान देने की आवश्यकता है</string>
+    <string name="party_test_security_check_summary_many_attention">%1$d जांचों पर ध्यान देने की आवश्यकता है</string>
+    <string name="party_test_security_check_action_run_again">फिर से चलाएं</string>
+    <string name="party_test_security_check_status_pass">सफल</string>
+    <string name="party_test_security_check_status_fail">विफल</string>
+    <string name="party_test_security_check_status_error">त्रुटि</string>
+    <string name="party_test_security_check_label_expected">अपेक्षित</string>
+    <string name="party_test_security_check_label_actual">वास्तविक</string>
+    <string name="party_test_security_check_value_allowed">अनुमति है</string>
+    <string name="party_test_security_check_value_denied">अस्वीकृत</string>
+    <string name="party_test_security_check_value_network_error">नेटवर्क त्रुटि</string>
+    <string name="party_test_security_check_value_other_error">त्रुटि</string>
+    <string name="party_test_security_check_detail_unexpected_allowed">सर्वर ने उस एक्सेस की अनुमति दी जिसे अस्वीकृत होना चाहिए था।</string>
+    <string name="party_test_security_check_detail_unexpected_denied">सर्वर ने उस एक्सेस को अस्वीकृत किया जिसकी अनुमति होनी चाहिए थी।</string>
+    <string name="party_test_security_check_detail_network_error">सर्वर तक नहीं पहुंच सके। इंटरनेट जांचें और फिर से चलाएं पर टैप करें।</string>
+    <string name="party_test_security_check_detail_other_error">इस नियम की जांच करते समय अप्रत्याशित त्रुटि हुई।</string>
 </resources>

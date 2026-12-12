@@ -38,4 +38,11 @@
     <string name="auth_signed_in_account_label">ખાતું</string>
     <string name="auth_signed_in_role_label">રોલ</string>
     <string name="auth_signed_in_unavailable">ઉપલબ્ધ નથી</string>
+    <string name="auth_error_account_inactive">તમારું %1$s ખાતું Synnera Admin દ્વારા નિષ્ક્રિય કરવામાં આવ્યું છે. એક્સેસ માટે કૃપા કરીને Synnera નો સંપર્ક કરો.</string>
+    <string name="auth_role_word_admin">એડમિન</string>
+    <string name="auth_role_word_party">પાર્ટી</string>
+    <string name="auth_role_word_salesperson">સેલ્સપર્સન</string>
+    <string name="auth_role_word_employee">કર્મચારી</string>
+    <string name="auth_sign_out_confirm_title">સાઇન આઉટ કરવું છે?</string>
+    <string name="auth_sign_out_confirm_message">Synnera નો ઉપયોગ કરવા માટે તમારે ફરીથી લૉગિન કરવું પડશે.</string>
 </resources>

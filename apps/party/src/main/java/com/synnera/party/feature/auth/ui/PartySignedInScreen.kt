@@ -18,6 +18,7 @@ fun PartySignedInScreen(
     backendProjectId: String?,
     onSignOutClick: () -> Unit,
     modifier: Modifier = Modifier,
+    extraActions: (@Composable () -> Unit)? = null,
 ) {
     SignedInAccountScreen(
         appInfo = appInfo,
@@ -26,5 +27,6 @@ fun PartySignedInScreen(
         noteText = stringResource(id = R.string.party_signed_in_dashboard_note),
         onSignOutClick = onSignOutClick,
         modifier = modifier,
+        extraActions = extraActions,
     )
 }

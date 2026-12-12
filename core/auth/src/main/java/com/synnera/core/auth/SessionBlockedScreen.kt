@@ -30,13 +30,15 @@ import com.synnera.core.designsystem.component.SynneraPrimaryButton
 import com.synnera.core.designsystem.component.SynneraSecondaryButton
 import com.synnera.core.designsystem.theme.SynneraTheme
 import com.synnera.core.domain.SynneraAppType
+import com.synnera.core.domain.UserRole
 
 /**
- * Shared blocked-access screen shown when profile verification fails or role does not match the app.
+ * Shared blocked-access screen shown when profile verification fails, account is deactivated,
+ * or role does not match the app.
  *
- * - Transient issues (Network / Unknown): offers Retry and Sign out (user remains signed in).
- * - Access denial (NotProvisioned / UnrecognizedRole / WrongApp / PermissionDenied): user is
- *   already signed out and offered a button to return to the login screen.
+ * - Transient issues (Network / Unknown): offers Retry and Sign out (no confirmation needed).
+ * - Access denial (NotProvisioned / UnrecognizedRole / WrongApp / AccountInactive / PermissionDenied):
+ *   user is already signed out and offered a button to return to the login screen.
  */
 @Composable
 fun SessionBlockedScreen(
@@ -47,8 +49,14 @@ fun SessionBlockedScreen(
     onSignOutClick: () -> Unit,
     onBackToLoginClick: () -> Unit,
     modifier: Modifier = Modifier,
+    blockedRole: UserRole? = null,
 ) {
     val spacing = SynneraTheme.spacing
+    val blockedMessage = resolveSessionBlockedMessage(
+        appType = appType,
+        reason = reason,
+        blockedRole = blockedRole,
+    )
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -105,7 +113,7 @@ fun SessionBlockedScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                     Text(
-                        text = stringResource(id = reason.toMessageStringRes(appType)),
+                        text = blockedMessage,
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.testTag("session_blocked_message"),

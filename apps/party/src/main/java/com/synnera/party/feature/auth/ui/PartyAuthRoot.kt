@@ -56,9 +56,9 @@ fun PartyAuthRoot(
         }
 
         is SessionUiState.Ready -> {
-            PartySignedInScreen(
+            PartyReadyContent(
                 appInfo = appInfo,
-                profile = sessionState.profile,
+                access = sessionState.access,
                 backendProjectId = backendProjectId,
                 onSignOutClick = onSignOutClick,
                 modifier = modifier,
@@ -70,6 +70,7 @@ fun PartyAuthRoot(
                 appName = appInfo.appName,
                 appType = SynneraAppType.PARTY,
                 reason = sessionState.reason,
+                blockedRole = sessionState.blockedRole,
                 onRetryClick = onRetrySessionClick,
                 onSignOutClick = onSignOutClick,
                 onBackToLoginClick = onBackToLoginClick,

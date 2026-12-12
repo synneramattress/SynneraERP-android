@@ -11,8 +11,8 @@ android {
     applicationId = "com.synnera.party"
     minSdk = 26
     targetSdk = 36
-    versionCode = 7
-    versionName = "0.1.7"
+    versionCode = 9
+    versionName = "0.1.9"
   }
 
   val testKeystoreFile = rootProject.file("signing/synnera-test.jks")
@@ -71,6 +71,12 @@ android {
     compose = true
     buildConfig = true
   }
+
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+    }
+  }
 }
 
 dependencies {
@@ -86,6 +92,12 @@ dependencies {
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.lifecycle.runtime.compose)
+
+  testImplementation(libs.junit)
+  testImplementation(libs.kotlinx.coroutines.test)
+  testImplementation(libs.robolectric)
+  testImplementation(libs.androidx.compose.ui.test.junit4)
+  debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
 val envTestGoogleServicesFile = file("src/envTest/google-services.json")

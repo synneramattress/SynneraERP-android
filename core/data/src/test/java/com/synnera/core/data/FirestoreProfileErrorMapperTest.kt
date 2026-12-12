@@ -1,6 +1,7 @@
 package com.synnera.core.data
 
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.synnera.core.domain.ProfileError
 import java.io.IOException
@@ -18,9 +19,15 @@ import org.robolectric.annotation.Config
 class FirestoreProfileErrorMapperTest {
 
     @Test
-    fun permissionDeniedMapsToPermissionDenied() {
-        val ex = FirebaseFirestoreException("denied", FirebaseFirestoreException.Code.PERMISSION_DENIED)
-        assertEquals(ProfileError.PermissionDenied, FirestoreProfileErrorMapper.map(ex))
+    fun permissionDeniedAndAuthRevocationMapToPermissionDenied() {
+        val denied = FirebaseFirestoreException("denied", FirebaseFirestoreException.Code.PERMISSION_DENIED)
+        val unauth = FirebaseFirestoreException("unauth", FirebaseFirestoreException.Code.UNAUTHENTICATED)
+        val disabledAuth = FirebaseAuthInvalidUserException("ERROR_USER_DISABLED", "disabled")
+        val deletedAuth = FirebaseAuthInvalidUserException("ERROR_USER_NOT_FOUND", "deleted")
+        assertEquals(ProfileError.PermissionDenied, FirestoreProfileErrorMapper.map(denied))
+        assertEquals(ProfileError.PermissionDenied, FirestoreProfileErrorMapper.map(unauth))
+        assertEquals(ProfileError.PermissionDenied, FirestoreProfileErrorMapper.map(disabledAuth))
+        assertEquals(ProfileError.PermissionDenied, FirestoreProfileErrorMapper.map(deletedAuth))
     }
 
     @Test

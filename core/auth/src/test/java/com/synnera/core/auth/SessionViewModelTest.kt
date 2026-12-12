@@ -5,6 +5,7 @@ import com.synnera.core.domain.AuthRepository
 import com.synnera.core.domain.AuthUser
 import com.synnera.core.domain.ProfileError
 import com.synnera.core.domain.SynneraAppType
+import com.synnera.core.domain.SynneraClock
 import com.synnera.core.domain.SynneraResult
 import com.synnera.core.domain.UserProfile
 import com.synnera.core.domain.UserProfileRepository
@@ -21,6 +22,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -44,7 +46,7 @@ class SessionViewModelTest {
         val authRepo = FakeAuthRepository(initialUser = null)
         val profileRepo = FakeUserProfileRepository()
 
-        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo)
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
         advanceUntilIdle()
 
         assertEquals(SessionUiState.SignedOut, viewModel.uiState.value)
@@ -58,11 +60,43 @@ class SessionViewModelTest {
         val authRepo = FakeAuthRepository(initialUser = user)
         val profileRepo = FakeUserProfileRepository { SynneraResult.Success(profile) }
 
-        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo)
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
         assertEquals(SessionUiState.Loading, viewModel.uiState.value)
         advanceUntilIdle()
 
-        assertEquals(SessionUiState.Ready(profile), viewModel.uiState.value)
+        assertReady(SynneraAppType.PARTY, profile, viewModel.uiState.value)
+        assertEquals(0, authRepo.signOutCalls)
+    }
+
+    @Test
+    fun inactivePartyAccountBlocksAndSignsOut() = runTest {
+        val user = AuthUser("uid-inactive", "party@synnera.in")
+        val inactiveProfile = sampleProfile("uid-inactive", UserRole.PARTY, status = AccountStatus.INACTIVE)
+        val authRepo = FakeAuthRepository(initialUser = user)
+        val profileRepo = FakeUserProfileRepository { SynneraResult.Success(inactiveProfile) }
+
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
+        advanceUntilIdle()
+
+        assertEquals(
+            SessionUiState.Blocked(SessionBlockReason.ACCOUNT_INACTIVE, blockedRole = UserRole.PARTY),
+            viewModel.uiState.value,
+        )
+        assertEquals(1, authRepo.signOutCalls)
+        assertNull(authRepo.currentUser())
+    }
+
+    @Test
+    fun inactiveAdminAccountIsStillAllowedInAdminApp() = runTest {
+        val user = AuthUser("uid-admin", "admin@synnera.in")
+        val inactiveAdmin = sampleProfile("uid-admin", UserRole.ADMIN, status = AccountStatus.INACTIVE)
+        val authRepo = FakeAuthRepository(initialUser = user)
+        val profileRepo = FakeUserProfileRepository { SynneraResult.Success(inactiveAdmin) }
+
+        val viewModel = SessionViewModel(SynneraAppType.ADMIN, authRepo, profileRepo, FakeClock())
+        advanceUntilIdle()
+
+        assertReady(SynneraAppType.ADMIN, inactiveAdmin, viewModel.uiState.value)
         assertEquals(0, authRepo.signOutCalls)
     }
 
@@ -73,7 +107,7 @@ class SessionViewModelTest {
         val authRepo = FakeAuthRepository(initialUser = user)
         val profileRepo = FakeUserProfileRepository { SynneraResult.Success(adminProfile) }
 
-        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo)
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
         advanceUntilIdle()
 
         assertEquals(SessionUiState.Blocked(SessionBlockReason.WRONG_APP), viewModel.uiState.value)
@@ -97,7 +131,7 @@ class SessionViewModelTest {
             val authRepo = FakeAuthRepository(initialUser = user)
             val profileRepo = FakeUserProfileRepository { profileError.toSynneraError() }
 
-            val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo)
+            val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
             advanceUntilIdle()
 
             assertEquals("Failed for $profileError", SessionUiState.Blocked(expectedReason), viewModel.uiState.value)
@@ -119,7 +153,7 @@ class SessionViewModelTest {
             }
         }
 
-        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo)
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
         advanceUntilIdle()
 
         assertEquals(SessionUiState.Blocked(SessionBlockReason.NETWORK), viewModel.uiState.value)
@@ -130,7 +164,7 @@ class SessionViewModelTest {
         assertEquals(SessionUiState.Loading, viewModel.uiState.value)
         advanceUntilIdle()
 
-        assertEquals(SessionUiState.Ready(profile), viewModel.uiState.value)
+        assertReady(SynneraAppType.PARTY, profile, viewModel.uiState.value)
         assertEquals(2, profileRepo.loadCalls)
         assertEquals(0, authRepo.signOutCalls)
     }
@@ -141,7 +175,7 @@ class SessionViewModelTest {
         val authRepo = FakeAuthRepository(initialUser = user)
         val profileRepo = FakeUserProfileRepository { ProfileError.Unknown.toSynneraError() }
 
-        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo)
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
         advanceUntilIdle()
 
         assertEquals(SessionUiState.Blocked(SessionBlockReason.UNKNOWN), viewModel.uiState.value)
@@ -160,14 +194,12 @@ class SessionViewModelTest {
         val authRepo = FakeAuthRepository(initialUser = user)
         val profileRepo = FakeUserProfileRepository { gate.await() }
 
-        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo)
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, FakeClock())
         assertEquals(SessionUiState.Loading, viewModel.uiState.value)
 
-        // User signs out before profile load finishes
         viewModel.signOut()
         assertEquals(SessionUiState.SignedOut, viewModel.uiState.value)
 
-        // Late response arrives after sign-out
         gate.complete(SynneraResult.Success(profile))
         advanceUntilIdle()
 
@@ -175,15 +207,188 @@ class SessionViewModelTest {
         assertEquals(1, authRepo.signOutCalls)
     }
 
-    private fun sampleProfile(uid: String, role: UserRole) = UserProfile(
+    @Test
+    fun foregroundReturnUnderTenMinutesDoesNothing() = runTest {
+        val clock = FakeClock(initialMs = 1_000L)
+        val user = AuthUser("uid-party", "party@synnera.in")
+        val profile = sampleProfile("uid-party", UserRole.PARTY)
+        val authRepo = FakeAuthRepository(initialUser = user)
+        val profileRepo = FakeUserProfileRepository { SynneraResult.Success(profile) }
+
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, clock)
+        advanceUntilIdle()
+        assertEquals(1, profileRepo.loadCalls)
+
+        viewModel.onAppBackgrounded()
+        clock.advanceBy(SessionViewModel.DEFAULT_RECHECK_INTERVAL_MS - 1L)
+        viewModel.onAppForegrounded()
+        advanceUntilIdle()
+
+        assertEquals(1, profileRepo.loadCalls)
+        assertReady(SynneraAppType.PARTY, profile, viewModel.uiState.value)
+    }
+
+    @Test
+    fun foregroundReturnAtTenMinutesSilentlyRechecksAndBlocksIfInactive() = runTest {
+        val clock = FakeClock(initialMs = 5_000L)
+        val user = AuthUser("uid-party", "party@synnera.in")
+        val activeProfile = sampleProfile("uid-party", UserRole.PARTY, status = AccountStatus.ACTIVE)
+        val inactiveProfile = sampleProfile("uid-party", UserRole.PARTY, status = AccountStatus.INACTIVE)
+        val authRepo = FakeAuthRepository(initialUser = user)
+        var currentProfile = activeProfile
+        val profileRepo = FakeUserProfileRepository { SynneraResult.Success(currentProfile) }
+
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, clock)
+        advanceUntilIdle()
+        assertReady(SynneraAppType.PARTY, activeProfile, viewModel.uiState.value)
+
+        currentProfile = inactiveProfile
+        viewModel.onAppBackgrounded()
+        clock.advanceBy(SessionViewModel.DEFAULT_RECHECK_INTERVAL_MS)
+        viewModel.onAppForegrounded()
+
+        // Must stay on Ready screen silently (no Loading flash) until server responds
+        assertReady(SynneraAppType.PARTY, activeProfile, viewModel.uiState.value)
+
+        advanceUntilIdle()
+
+        assertEquals(2, profileRepo.loadCalls)
+        assertEquals(
+            SessionUiState.Blocked(SessionBlockReason.ACCOUNT_INACTIVE, blockedRole = UserRole.PARTY),
+            viewModel.uiState.value,
+        )
+        assertEquals(1, authRepo.signOutCalls)
+    }
+
+    @Test
+    fun silentRecheckNetworkErrorKeepsUserOnCurrentScreen() = runTest {
+        val clock = FakeClock(initialMs = 10_000L)
+        val user = AuthUser("uid-party", "party@synnera.in")
+        val profile = sampleProfile("uid-party", UserRole.PARTY)
+        val authRepo = FakeAuthRepository(initialUser = user)
+        var returnNetworkError = false
+        val profileRepo = FakeUserProfileRepository {
+            if (returnNetworkError) ProfileError.Network.toSynneraError()
+            else SynneraResult.Success(profile)
+        }
+
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, clock)
+        advanceUntilIdle()
+        assertReady(SynneraAppType.PARTY, profile, viewModel.uiState.value)
+
+        returnNetworkError = true
+        viewModel.onAppBackgrounded()
+        clock.advanceBy(SessionViewModel.DEFAULT_RECHECK_INTERVAL_MS + 5_000L)
+        viewModel.onAppForegrounded()
+        advanceUntilIdle()
+
+        assertEquals(2, profileRepo.loadCalls)
+        assertReady(SynneraAppType.PARTY, profile, viewModel.uiState.value)
+        assertEquals(0, authRepo.signOutCalls)
+    }
+
+    @Test
+    fun onlyOneSilentRecheckRunsAtATime() = runTest {
+        val clock = FakeClock(initialMs = 1_000L)
+        val user = AuthUser("uid-party", "party@synnera.in")
+        val profile = sampleProfile("uid-party", UserRole.PARTY)
+        val authRepo = FakeAuthRepository(initialUser = user)
+        val recheckGate = CompletableDeferred<SynneraResult<UserProfile>>()
+        var callIndex = 0
+        val profileRepo = FakeUserProfileRepository {
+            callIndex++
+            if (callIndex == 1) SynneraResult.Success(profile) else recheckGate.await()
+        }
+
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, clock)
+        advanceUntilIdle()
+        assertEquals(1, profileRepo.loadCalls)
+
+        // First foreground return after 10 min starts silent recheck
+        viewModel.onAppBackgrounded()
+        clock.advanceBy(SessionViewModel.DEFAULT_RECHECK_INTERVAL_MS)
+        viewModel.onAppForegrounded()
+
+        // Second background/foreground return while first recheck is still active must NOT launch a second call
+        viewModel.onAppBackgrounded()
+        clock.advanceBy(SessionViewModel.DEFAULT_RECHECK_INTERVAL_MS)
+        viewModel.onAppForegrounded()
+
+        recheckGate.complete(SynneraResult.Success(profile))
+        advanceUntilIdle()
+
+        assertEquals(2, profileRepo.loadCalls)
+        assertReady(SynneraAppType.PARTY, profile, viewModel.uiState.value)
+    }
+
+    @Test
+    fun lateSilentRecheckResultAfterSignOutIsIgnored() = runTest {
+        val clock = FakeClock(initialMs = 1_000L)
+        val user = AuthUser("uid-party", "party@synnera.in")
+        val profile = sampleProfile("uid-party", UserRole.PARTY)
+        val inactiveProfile = sampleProfile("uid-party", UserRole.PARTY, status = AccountStatus.INACTIVE)
+        val authRepo = FakeAuthRepository(initialUser = user)
+        val recheckGate = CompletableDeferred<SynneraResult<UserProfile>>()
+        var callIndex = 0
+        val profileRepo = FakeUserProfileRepository {
+            callIndex++
+            if (callIndex == 1) SynneraResult.Success(profile) else recheckGate.await()
+        }
+
+        val viewModel = SessionViewModel(SynneraAppType.PARTY, authRepo, profileRepo, clock)
+        advanceUntilIdle()
+
+        viewModel.onAppBackgrounded()
+        clock.advanceBy(SessionViewModel.DEFAULT_RECHECK_INTERVAL_MS)
+        viewModel.onAppForegrounded()
+
+        // User signs out while silent recheck is in flight
+        viewModel.signOut()
+        assertEquals(SessionUiState.SignedOut, viewModel.uiState.value)
+
+        // Late inactive result arrives — must be ignored cleanly
+        recheckGate.complete(SynneraResult.Success(inactiveProfile))
+        advanceUntilIdle()
+
+        assertEquals(SessionUiState.SignedOut, viewModel.uiState.value)
+        assertEquals(1, authRepo.signOutCalls)
+    }
+
+    private fun assertReady(
+        expectedAppType: SynneraAppType,
+        expectedProfile: UserProfile,
+        actual: SessionUiState,
+    ) {
+        assertTrue("Expected SessionUiState.Ready but was $actual", actual is SessionUiState.Ready)
+        val ready = actual as SessionUiState.Ready
+        assertEquals(expectedAppType, ready.access.appType)
+        assertEquals(expectedProfile, ready.profile)
+        assertEquals(expectedProfile.role, ready.role)
+    }
+
+    private fun sampleProfile(
+        uid: String,
+        role: UserRole,
+        status: AccountStatus? = AccountStatus.ACTIVE,
+    ) = UserProfile(
         uid = uid,
         email = "user@synnera.in",
         name = "Test Person",
         role = role,
-        status = AccountStatus.ACTIVE,
+        status = status,
         phone = null,
         company = "Synnera Dealer",
     )
+
+    private class FakeClock(initialMs: Long = 0L) : SynneraClock {
+        private var currentMs: Long = initialMs
+
+        override fun elapsedMillis(): Long = currentMs
+
+        fun advanceBy(deltaMs: Long) {
+            currentMs += deltaMs
+        }
+    }
 
     private class FakeAuthRepository(
         initialUser: AuthUser?,

@@ -6,8 +6,8 @@ Reusable email/password login feature shared across all four Synnera Android app
 - `LoginUiState`, `LoginFieldError`, `LoginMessageKey` — immutable login state and typed message keys
 - `LoginViewModel` — validates email/password, prevents double submission, calls `AuthRepository` (interface only)
 - `LoginScreen` — themed Compose login UI with password show/hide, keyboard navigation, autofill hints, and forgot-password flow
-- `SessionUiState`, `SessionBlockReason`, `SessionViewModel` — resolves `users/{uid}` via `UserProfileRepository` and enforces `RoleGate` fail-safely
-- `SessionLoadingScreen`, `SessionBlockedScreen`, `SignedInAccountScreen` — reusable loading, blocked-access, and temporary signed-in screens
+- `SessionUiState`, `SessionBlockReason`, `SessionViewModel` — resolves `users/{uid}` via `UserProfileRepository`, enforces `RoleGate` (role + active status) fail-safely, and silently re-checks on foreground return after 10+ minutes away
+- `SessionLoadingScreen`, `SessionBlockedScreen`, `SignedInAccountScreen`, `SignOutConfirmDialog` — reusable loading, blocked-access, logout confirmation, and temporary signed-in screens
 - Localized English, Hindi, and Gujarati auth/session strings
 
 ## Rules

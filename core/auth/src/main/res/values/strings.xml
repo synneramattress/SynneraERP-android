@@ -38,4 +38,11 @@
     <string name="auth_signed_in_account_label">Account</string>
     <string name="auth_signed_in_role_label">Role</string>
     <string name="auth_signed_in_unavailable">Unavailable</string>
+    <string name="auth_error_account_inactive">Your %1$s account has been deactivated by Synnera Admin. Please contact Synnera for access.</string>
+    <string name="auth_role_word_admin">admin</string>
+    <string name="auth_role_word_party">party</string>
+    <string name="auth_role_word_salesperson">salesperson</string>
+    <string name="auth_role_word_employee">employee</string>
+    <string name="auth_sign_out_confirm_title">Sign out?</string>
+    <string name="auth_sign_out_confirm_message">You will need to log in again to use Synnera.</string>
 </resources>

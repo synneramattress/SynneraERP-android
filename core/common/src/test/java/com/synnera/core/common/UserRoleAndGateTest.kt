@@ -42,56 +42,57 @@ class UserRoleAndGateTest {
     }
 
     @Test
-    fun roleGateEvaluatesEveryAppAndRoleCombination() {
+    fun roleGateEvaluatesEveryAppRoleAndStatusCombination() {
         val expectedMatches = mapOf(
             SynneraAppType.PARTY to UserRole.PARTY,
             SynneraAppType.ADMIN to UserRole.ADMIN,
             SynneraAppType.SALES to UserRole.SALESPERSON,
             SynneraAppType.EMPLOYEE to UserRole.EMPLOYEE,
         )
+        val allStatuses = listOf(AccountStatus.ACTIVE, AccountStatus.INACTIVE, null)
 
         for (appType in SynneraAppType.entries) {
             for (role in UserRole.entries) {
-                val profile = UserProfile(
-                    uid = "uid-1",
-                    email = "user@synnera.example",
-                    name = "Test User",
-                    role = role,
-                    status = AccountStatus.ACTIVE,
-                    phone = null,
-                    company = null,
-                )
-                val result = RoleGate.evaluate(appType, profile)
-                if (expectedMatches[appType] == role) {
-                    assertEquals(
-                        "Expected Allowed for app=$appType with role=$role",
-                        RoleGateResult.Allowed,
-                        result,
+                for (status in allStatuses) {
+                    val profile = UserProfile(
+                        uid = "uid-1",
+                        email = "user@synnera.example",
+                        name = "Test User",
+                        role = role,
+                        status = status,
+                        phone = null,
+                        company = null,
                     )
-                } else {
-                    assertTrue(
-                        "Expected DeniedWrongApp for app=$appType with role=$role",
-                        result is RoleGateResult.DeniedWrongApp,
-                    )
-                    val denied = result as RoleGateResult.DeniedWrongApp
-                    assertEquals(appType, denied.expectedApp)
-                    assertEquals(role, denied.actualRole)
+                    val result = RoleGate.evaluate(appType, profile)
+                    val roleMatches = expectedMatches[appType] == role
+
+                    when {
+                        !roleMatches -> {
+                            assertTrue(
+                                "Expected DeniedWrongApp for app=$appType role=$role status=$status",
+                                result is RoleGateResult.DeniedWrongApp,
+                            )
+                            val denied = result as RoleGateResult.DeniedWrongApp
+                            assertEquals(appType, denied.expectedApp)
+                            assertEquals(role, denied.actualRole)
+                        }
+                        role != UserRole.ADMIN && status == AccountStatus.INACTIVE -> {
+                            assertEquals(
+                                "Expected DeniedInactive for app=$appType role=$role status=$status",
+                                RoleGateResult.DeniedInactive(role),
+                                result,
+                            )
+                        }
+                        else -> {
+                            assertEquals(
+                                "Expected Allowed for app=$appType role=$role status=$status",
+                                RoleGateResult.Allowed,
+                                result,
+                            )
+                        }
+                    }
                 }
             }
         }
-    }
-
-    @Test
-    fun roleGateDoesNotBlockInactiveAccountsYetInPart23() {
-        val inactiveParty = UserProfile(
-            uid = "uid-inactive",
-            email = "inactive@synnera.example",
-            name = "Inactive Party",
-            role = UserRole.PARTY,
-            status = AccountStatus.INACTIVE,
-            phone = null,
-            company = null,
-        )
-        assertEquals(RoleGateResult.Allowed, RoleGate.evaluate(SynneraAppType.PARTY, inactiveParty))
     }
 }

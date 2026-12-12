@@ -308,6 +308,38 @@ class ArchitectureBoundaryTest {
         }
     }
 
+    @Test
+    fun mainFlavorHasNoSecurityCheckCodeOrStrings() {
+        val root = findProjectRoot()
+        val mainSourceDirs = listOf(
+            File(root, "apps/party/src/main"),
+            File(root, "apps/party/src/envMain"),
+        )
+        val forbiddenTokens = listOf(
+            "SecurityCheck",
+            "securitycheck",
+            "SecurityProbe",
+            "security_check",
+            "Security check",
+        )
+
+        for (dir in mainSourceDirs) {
+            if (!dir.exists()) continue
+            val files = dir.walkTopDown()
+                .filter { it.isFile && (it.extension == "kt" || it.extension == "java" || it.extension == "xml") }
+                .toList()
+            for (file in files) {
+                val content = file.readText()
+                for (token in forbiddenTokens) {
+                    assertFalse(
+                        "Main flavor isolation violation: ${file.relativeTo(root)} must not reference '$token'",
+                        content.contains(token),
+                    )
+                }
+            }
+        }
+    }
+
     private fun extractImports(file: File): List<String> {
         val content = stripComments(file.readText())
         val regex = Regex("""^\s*import\s+([A-Za-z0-9_.*]+)""", RegexOption.MULTILINE)
