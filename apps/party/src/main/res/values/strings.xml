@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_signed_in_title">Signed in</string>
+    <string name="party_signed_in_email_label">Account email</string>
+    <string name="party_signed_in_email_unavailable">Unavailable</string>
+    <string name="party_signed_in_role_note">Role check comes in the next part</string>
+    <string name="party_action_sign_out">Sign out</string>
+</resources>

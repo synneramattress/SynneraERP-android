@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_title_sign_in">સાઇન ઇન કરો</string>
+    <string name="auth_subtitle_sign_in">તમારા Synnera ખાતાથી સાઇન ઇન કરો</string>
+    <string name="auth_label_email">ઇમેઇલ</string>
+    <string name="auth_hint_email">name@company.com</string>
+    <string name="auth_label_password">પાસવર્ડ</string>
+    <string name="auth_action_login">લૉગિન</string>
+    <string name="auth_action_forgot_password">પાસવર્ડ ભૂલી ગયા?</string>
+    <string name="auth_error_email_required">કૃપા કરીને તમારું ઇમેઇલ સરનામું દાખલ કરો.</string>
+    <string name="auth_error_email_invalid">કૃપા કરીને માન્ય ઇમેઇલ સરનામું દાખલ કરો.</string>
+    <string name="auth_error_password_required">કૃપા કરીને તમારો પાસવર્ડ દાખલ કરો.</string>
+    <string name="auth_error_email_required_for_reset">કૃપા કરીને તમારું નોંધાયેલું ઇમેઇલ સરનામું દાખલ કરો.</string>
+    <string name="auth_error_invalid_credentials">અમાન્ય ઇમેઇલ અથવા પાસવર્ડ. જો તમારું ખાતું ન હોય, તો કૃપા કરીને Synnera Admin નો સંપર્ક કરો.</string>
+    <string name="auth_error_user_disabled">આ ખાતું નિષ્ક્રિય કરવામાં આવ્યું છે. કૃપા કરીને Synnera Admin નો સંપર્ક કરો.</string>
+    <string name="auth_error_network">ઇન્ટરનેટ કનેક્શન નથી. કૃપા કરીને તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="auth_error_too_many_requests">ઘણા બધા પ્રયાસો થયા છે. કૃપા કરીને થોડી મિનિટો રાહ જુઓ અને ફરી પ્રયાસ કરો.</string>
+    <string name="auth_error_unknown">સાઇન ઇન થઈ શક્યું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="auth_info_password_reset_sent">જો આ ઇમેઇલ નોંધાયેલું હોય, તો પાસવર્ડ રીસેટ લિંક મોકલવામાં આવી છે. તમારું ઇનબોક્સ તપાસો.</string>
+</resources>

@@ -11,8 +11,8 @@ android {
     applicationId = "com.synnera.party"
     minSdk = 26
     targetSdk = 36
-    versionCode = 5
-    versionName = "0.1.5"
+    versionCode = 6
+    versionName = "0.1.6"
   }
 
   val testKeystoreFile = rootProject.file("signing/synnera-test.jks")
@@ -78,13 +78,50 @@ dependencies {
   implementation(project(":core:common"))
   implementation(project(":core:data"))
   implementation(project(":core:designsystem"))
+  implementation(project(":core:auth"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.activity.compose)
+  implementation(platform(libs.androidx.compose.bom))
+  implementation(libs.androidx.compose.ui)
+  implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.lifecycle.viewmodel.compose)
+  implementation(libs.androidx.lifecycle.runtime.compose)
 }
 
-if (
-  file("src/envTest/google-services.json").exists() &&
-  file("src/envMain/google-services.json").exists()
-) {
+val envTestGoogleServicesFile = file("src/envTest/google-services.json")
+val envMainGoogleServicesFile = file("src/envMain/google-services.json")
+
+if (envTestGoogleServicesFile.exists() && envMainGoogleServicesFile.exists()) {
   apply(plugin = "com.google.gms.google-services")
+}
+
+val verifyPartyFirebaseConfigs = tasks.register("verifyPartyFirebaseConfigs") {
+  val testConfigFile = envTestGoogleServicesFile
+  val mainConfigFile = envMainGoogleServicesFile
+  doLast {
+    val missingFiles = mutableListOf<String>()
+    if (!testConfigFile.exists()) {
+      missingFiles += "apps/party/src/envTest/google-services.json"
+    }
+    if (!mainConfigFile.exists()) {
+      missingFiles += "apps/party/src/envMain/google-services.json"
+    }
+    if (missingFiles.isNotEmpty()) {
+      throw GradleException(
+        "Synnera Party build blocked: missing required Firebase configuration file(s): " +
+          "${missingFiles.joinToString(", ")}. Both envTest and envMain google-services.json " +
+          "files must be present before assembling or packaging Synnera Party.",
+      )
+    }
+  }
+}
+
+tasks.configureEach {
+  if (
+    name.startsWith("assemble") ||
+    name.startsWith("package") ||
+    name.startsWith("bundle")
+  ) {
+    dependsOn(verifyPartyFirebaseConfigs)
+  }
 }

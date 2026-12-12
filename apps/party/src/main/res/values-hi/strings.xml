@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_signed_in_title">साइन इन किया गया</string>
+    <string name="party_signed_in_email_label">खाता ईमेल</string>
+    <string name="party_signed_in_email_unavailable">उपलब्ध नहीं</string>
+    <string name="party_signed_in_role_note">रोल जांच अगले भाग में आएगी</string>
+    <string name="party_action_sign_out">साइन आउट</string>
+</resources>

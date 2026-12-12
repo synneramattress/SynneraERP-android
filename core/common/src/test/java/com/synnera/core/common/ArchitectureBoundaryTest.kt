@@ -26,6 +26,7 @@ class ArchitectureBoundaryTest {
         ":core:domain",
         ":core:data",
         ":core:designsystem",
+        ":core:auth",
     )
 
     private val expectedAppModules = setOf(
@@ -40,6 +41,7 @@ class ArchitectureBoundaryTest {
         ":core:common" to setOf(":core:domain"),
         ":core:data" to setOf(":core:domain", ":core:common"),
         ":core:designsystem" to setOf(":core:domain", ":core:common"),
+        ":core:auth" to setOf(":core:domain", ":core:common", ":core:designsystem"),
         ":apps:party" to expectedCoreModules,
         ":apps:admin" to expectedCoreModules,
         ":apps:sales" to expectedCoreModules,
@@ -52,6 +54,7 @@ class ArchitectureBoundaryTest {
         ":core:domain" to "com.synnera.core.domain",
         ":core:data" to "com.synnera.core.data",
         ":core:designsystem" to "com.synnera.core.designsystem",
+        ":core:auth" to "com.synnera.core.auth",
         ":apps:party" to "com.synnera.party",
         ":apps:admin" to "com.synnera.admin",
         ":apps:sales" to "com.synnera.sales",

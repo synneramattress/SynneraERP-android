@@ -29,6 +29,7 @@ include(":core:common")
 include(":core:domain")
 include(":core:data")
 include(":core:designsystem")
+include(":core:auth")
 
 // Four independent Synnera ERP Android applications
 include(":apps:party")

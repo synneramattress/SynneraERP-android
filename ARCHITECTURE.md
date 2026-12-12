@@ -8,10 +8,11 @@ This document defines the module structure, boundaries, and working rules for al
 
 | Module | Type | Responsibility |
 | :--- | :--- | :--- |
-| `:core:domain` | Pure Kotlin / JVM library | Shared pure-Kotlin types (`SynneraResult`, `SynneraAppInfo`, `SynneraEnvironment`, `SynneraVersionFormatter`, `SynneraBackendInfo`), plus future business models, business rules, repository **interfaces**, and use cases. Zero Android, Compose, or Firebase code. |
+| `:core:domain` | Pure Kotlin / JVM library | Shared pure-Kotlin types (`SynneraResult`, `SynneraAppInfo`, `SynneraEnvironment`, `SynneraVersionFormatter`, `SynneraBackendInfo`, `AuthUser`, `AuthError`, `AuthEmailValidator`) and repository **interfaces** (`AuthRepository`). Zero Android, Compose, or Firebase code. |
 | `:core:common` | Android library | Shared Android-specific helpers, base manifest theme (`Theme.Synnera`), and architecture/translation/Firebase-guard tests. |
-| `:core:data` | Android library | Firebase integration (`firebase-auth`, `firebase-firestore` via BoM), `SynneraFirebaseBackendReader`, plus future repository **implementations** and local storage. All `com.google.firebase.*` imports live strictly here. |
+| `:core:data` | Android library | Firebase integration (`firebase-auth`, `firebase-firestore` via BoM), `SynneraFirebaseBackendReader`, `SynneraAuthRepository`, `FirebaseAuthErrorMapper`, plus future repository **implementations** and local storage. All `com.google.firebase.*` imports live strictly here. |
 | `:core:designsystem` | Android library | Official Synnera brand theme (`SynneraTheme`, Light/Dark/System modes, `#330066` purple, `#FFD700` gold, `SynneraExtendedColors`, spacing, shapes, system-font typography), reusable Compose UI component library (buttons, text/search fields, cards, section headers, key-value rows, status badges, loading/error/empty/result state views, dialogs, `SynneraScreen`), shared placeholder screen, and test-only `SynneraComponentGallery`. |
+| `:core:auth` | Android library | Reusable email/password login feature (`LoginUiState`, `LoginViewModel`, `LoginScreen`, localized EN/HI/GU auth strings) shared across all four apps. Works only with `:core:domain`'s `AuthRepository` interface — zero `:core:data` or Firebase dependency. |
 | `:apps:party` | Android app | Synnera Party app (`com.synnera.party` / `com.synnera.party.test`). |
 | `:apps:admin` | Android app | Synnera Admin app (`com.synnera.admin` / `com.synnera.admin.test`). |
 | `:apps:sales` | Android app | Synnera Sales app (`com.synnera.sales` / `com.synnera.sales.test`). |
@@ -24,14 +25,15 @@ This document defines the module structure, boundaries, and working rules for al
 
 1. **Apps depend on Core only:** `:apps:party`, `:apps:admin`, `:apps:sales`, and `:apps:employee` may depend only on `:core:*` modules. **Apps must never depend on each other.**
 2. **Core never depends on Apps:** No `:core:*` module may depend on `:apps:*` or `:app`.
-3. **One-way Core direction (updated in Part 1.3):**
+3. **One-way Core direction (updated in Part 2.2):**
    - `:core:domain` depends on **no** other project modules (and **nothing** from Android, Compose, or Firebase).
    - `:core:common` may depend **only** on `:core:domain`.
    - `:core:data` may depend **only** on `:core:domain` and `:core:common`.
    - `:core:designsystem` may depend **only** on `:core:domain` and `:core:common`.
+   - `:core:auth` may depend **only** on `:core:domain`, `:core:common`, and `:core:designsystem` (never `:core:data`, Firebase, or any app).
 4. **No circular dependencies:** Module A may never depend on Module B if B (directly or indirectly) depends on A.
-5. **Write shared code once:** Brand colors, typography, shapes, spacing, and shared infrastructure live in `:core:*` and are never duplicated inside individual apps. No app may define its own `ColorScheme` or `Typography`.
-6. **Firebase stays strictly inside `:core:data`:** No module outside `:core:data` may import `com.google.firebase.*`. Each app applies the Google Services plugin only once its `src/envTest/google-services.json` and `src/envMain/google-services.json` files are added, and `FirebaseConfigGuardTest` enforces that Test and Main never share the same Firebase `project_id`.
+5. **Write shared code once:** Brand colors, typography, shapes, spacing, login UI/ViewModel, and shared infrastructure live in `:core:*` and are never duplicated inside individual apps. No app may define its own `ColorScheme` or `Typography`.
+6. **Firebase stays strictly inside `:core:data`:** No module outside `:core:data` may import `com.google.firebase.*`. Each app applies the Google Services plugin once its `src/envTest/google-services.json` and `src/envMain/google-services.json` files are added. For `:apps:party`, assemble/package/bundle tasks fail immediately with a clear error if either file is missing while unit tests and other modules still run. `FirebaseConfigGuardTest` enforces that Test and Main never share the same Firebase `project_id`.
 
 These rules are verified automatically on every `./gradlew testDebugUnitTest` run by `ArchitectureBoundaryTest`.
 

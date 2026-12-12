@@ -39,7 +39,9 @@ class TranslationCheckTest {
         val root = findProjectRoot()
         val requiredResourceSets = listOf(
             "core/designsystem/src/main/res",
+            "core/auth/src/main/res",
             "app/src/main/res",
+            "apps/party/src/main/res",
             "apps/party/src/envMain/res",
             "apps/party/src/envTest/res",
             "apps/admin/src/envMain/res",
