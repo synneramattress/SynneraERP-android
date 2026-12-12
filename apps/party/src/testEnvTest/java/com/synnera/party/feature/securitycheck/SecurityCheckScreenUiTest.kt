@@ -140,8 +140,8 @@ class SecurityCheckScreenUiTest {
             appName = "Synnera Party (Test)",
             applicationId = "com.synnera.party.test",
             environment = SynneraEnvironment.TEST,
-            versionName = "0.1.9",
-            versionCode = 9,
+            versionName = "0.2.0",
+            versionCode = 10,
         )
 
         composeRule.setContent {
@@ -155,6 +155,8 @@ class SecurityCheckScreenUiTest {
             }
         }
 
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("party_top_bar_profile").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("party_security_check_entry_button").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Security check (Test only)").performScrollTo().assertIsDisplayed()

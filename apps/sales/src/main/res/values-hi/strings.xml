@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sales_nav_home">होम</string>
+    <string name="sales_nav_customers">ग्राहक</string>
+    <string name="sales_nav_prospects">संभावित ग्राहक</string>
+    <string name="sales_nav_orders">ऑर्डर</string>
+    <string name="sales_nav_follow_ups">फ़ॉलो-अप</string>
+    <string name="sales_nav_commission">कमीशन</string>
+    <string name="sales_nav_profile">प्रोफ़ाइल</string>
+</resources>

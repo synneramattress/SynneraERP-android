@@ -4,10 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.VerifiedSessionAccess
+import com.synnera.party.navigation.PartyNavHost
 
 /**
  * Main-flavor signed-in content for Synnera Party.
- * Contains only the verified signed-in screen (no Test-only tools or buttons).
+ * Hosts only the verified Party navigation graph (no Test-only tools or buttons).
  */
 @Composable
 internal fun PartyReadyContent(
@@ -17,9 +18,9 @@ internal fun PartyReadyContent(
     onSignOutClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    PartySignedInScreen(
+    PartyNavHost(
         appInfo = appInfo,
-        profile = access.profile,
+        access = access,
         backendProjectId = backendProjectId,
         onSignOutClick = onSignOutClick,
         modifier = modifier,

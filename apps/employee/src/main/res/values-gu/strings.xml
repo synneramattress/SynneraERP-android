@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="employee_nav_home">હોમ</string>
+    <string name="employee_nav_production">ઉત્પાદન</string>
+    <string name="employee_nav_stock_check">સ્ટોક તપાસ</string>
+    <string name="employee_nav_notifications">સૂચનાઓ</string>
+    <string name="employee_nav_profile">પ્રોફાઇલ</string>
+</resources>

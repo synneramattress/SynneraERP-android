@@ -340,6 +340,33 @@ class ArchitectureBoundaryTest {
         }
     }
 
+    @Test
+    fun coreModulesNeverUseNavigationCompose() {
+        val root = findProjectRoot()
+
+        for (coreModule in expectedCoreModules) {
+            val moduleDir = moduleDirectory(root, coreModule)
+            val buildFile = File(moduleDir, "build.gradle.kts")
+            val buildContent = stripComments(buildFile.readText())
+            assertFalse(
+                "Navigation boundary violation: $coreModule must not depend on androidx.navigation",
+                buildContent.contains("navigation.compose") || buildContent.contains("androidx.navigation"),
+            )
+
+            val sourceFiles = collectMainSourceFiles(moduleDir)
+            for (file in sourceFiles) {
+                val imports = extractImports(file)
+                for (imp in imports) {
+                    assertFalse(
+                        "Navigation boundary violation in ${file.relativeTo(root)}: " +
+                            "$coreModule must never import '$imp' (Navigation belongs in :apps:* only)",
+                        imp == "androidx.navigation" || imp.startsWith("androidx.navigation."),
+                    )
+                }
+            }
+        }
+    }
+
     private fun extractImports(file: File): List<String> {
         val content = stripComments(file.readText())
         val regex = Regex("""^\s*import\s+([A-Za-z0-9_.*]+)""", RegexOption.MULTILINE)

@@ -17,12 +17,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
+import com.synnera.core.designsystem.R
+import com.synnera.core.designsystem.component.SynneraBottomBar
+import com.synnera.core.designsystem.component.SynneraBottomBarItem
 import com.synnera.core.designsystem.component.SynneraCard
 import com.synnera.core.designsystem.component.SynneraConfirmDialog
 import com.synnera.core.designsystem.component.SynneraDangerButton
 import com.synnera.core.designsystem.component.SynneraEmptyState
 import com.synnera.core.designsystem.component.SynneraInfoDialog
 import com.synnera.core.designsystem.component.SynneraKeyValueRow
+import com.synnera.core.designsystem.component.SynneraPlaceholderDestination
 import com.synnera.core.designsystem.component.SynneraPrimaryButton
 import com.synnera.core.designsystem.component.SynneraResultContent
 import com.synnera.core.designsystem.component.SynneraScreen
@@ -33,6 +37,8 @@ import com.synnera.core.designsystem.component.SynneraStatusBadge
 import com.synnera.core.designsystem.component.SynneraStatusType
 import com.synnera.core.designsystem.component.SynneraTextButton
 import com.synnera.core.designsystem.component.SynneraTextField
+import com.synnera.core.designsystem.component.SynneraTopBar
+import com.synnera.core.designsystem.component.SynneraTopBarAction
 import com.synnera.core.designsystem.theme.SynneraTheme
 import com.synnera.core.domain.SynneraResult
 
@@ -60,6 +66,8 @@ fun SynneraComponentGallery(
     var showStandardConfirm by remember { mutableStateOf(false) }
     var showDangerConfirm by remember { mutableStateOf(false) }
     var showInfoDialog by remember { mutableStateOf(false) }
+    var selectedGalleryTab by rememberSaveable { mutableStateOf("home") }
+    var topBarTapMessage by rememberSaveable { mutableStateOf("No top bar action tapped yet") }
 
     val activeResult: SynneraResult<String> = when (resultMode) {
         0 -> SynneraResult.Loading
@@ -267,6 +275,80 @@ fun SynneraComponentGallery(
                 }
             }
         }
+
+        // 7. Navigation bars & placeholder destination
+        SynneraSectionHeader(title = "Navigation bars & placeholders")
+        SynneraCard {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.medium)) {
+                Text(
+                    text = topBarTapMessage,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                SynneraTopBar(
+                    title = "Preview bar",
+                    actions = listOf(
+                        SynneraTopBarAction(
+                            id = "notifications",
+                            iconRes = R.drawable.ic_synnera_notifications,
+                            contentDescription = "Notifications",
+                            showBadge = true,
+                            onClick = { topBarTapMessage = "Notifications tapped" },
+                        ),
+                        SynneraTopBarAction(
+                            id = "profile",
+                            iconRes = R.drawable.ic_synnera_profile,
+                            contentDescription = "Profile",
+                            onClick = { topBarTapMessage = "Profile tapped" },
+                        ),
+                    ),
+                )
+                SynneraBottomBar(
+                    items = listOf(
+                        SynneraBottomBarItem(
+                            id = "home",
+                            label = "Home",
+                            iconRes = R.drawable.ic_synnera_home,
+                            selected = selectedGalleryTab == "home",
+                            onClick = { selectedGalleryTab = "home" },
+                        ),
+                        SynneraBottomBarItem(
+                            id = "orders",
+                            label = "Orders",
+                            iconRes = R.drawable.ic_synnera_orders,
+                            selected = selectedGalleryTab == "orders",
+                            onClick = { selectedGalleryTab = "orders" },
+                        ),
+                        SynneraBottomBarItem(
+                            id = "new",
+                            label = "New",
+                            iconRes = R.drawable.ic_synnera_add,
+                            selected = selectedGalleryTab == "new",
+                            isPrimaryAction = true,
+                            onClick = { selectedGalleryTab = "new" },
+                        ),
+                        SynneraBottomBarItem(
+                            id = "designs",
+                            label = "Designs",
+                            iconRes = R.drawable.ic_synnera_designs,
+                            selected = selectedGalleryTab == "designs",
+                            onClick = { selectedGalleryTab = "designs" },
+                        ),
+                        SynneraBottomBarItem(
+                            id = "more",
+                            label = "More",
+                            iconRes = R.drawable.ic_synnera_more,
+                            selected = selectedGalleryTab == "more",
+                            onClick = { selectedGalleryTab = "more" },
+                        ),
+                    ),
+                )
+            }
+        }
+        SynneraPlaceholderDestination(
+            title = "Sample destination ($selectedGalleryTab)",
+            partReference = "Phase 4",
+        )
     }
 
     if (showStandardConfirm) {

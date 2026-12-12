@@ -17,10 +17,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.assertIsSelected
+import com.synnera.core.designsystem.component.SynneraBottomBar
+import com.synnera.core.designsystem.component.SynneraBottomBarItem
 import com.synnera.core.designsystem.component.SynneraCard
 import com.synnera.core.designsystem.component.SynneraConfirmDialog
 import com.synnera.core.designsystem.component.SynneraDangerButton
 import com.synnera.core.designsystem.component.SynneraEmptyState
+import com.synnera.core.designsystem.component.SynneraPlaceholderDestination
 import com.synnera.core.designsystem.component.SynneraPrimaryButton
 import com.synnera.core.designsystem.component.SynneraResultContent
 import com.synnera.core.designsystem.component.SynneraScreen
@@ -28,6 +32,8 @@ import com.synnera.core.designsystem.component.SynneraSearchField
 import com.synnera.core.designsystem.component.SynneraSecondaryButton
 import com.synnera.core.designsystem.component.SynneraTextButton
 import com.synnera.core.designsystem.component.SynneraTextField
+import com.synnera.core.designsystem.component.SynneraTopBar
+import com.synnera.core.designsystem.component.SynneraTopBarAction
 import com.synnera.core.designsystem.theme.SynneraTheme
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.SynneraEnvironment
@@ -361,5 +367,128 @@ class SynneraComponentsUiTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithText("synneraerp-test").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun topBarDisplaysTitleBackAndBadgeReadyActionsWith48DpTargets() {
+        var backClicks = 0
+        var bellClicks = 0
+        var profileClicks = 0
+
+        composeTestRule.setContent {
+            SynneraTheme {
+                SynneraTopBar(
+                    title = "Synnera Party",
+                    onBackClick = { backClicks++ },
+                    actions = listOf(
+                        SynneraTopBarAction(
+                            id = "bell",
+                            iconRes = R.drawable.ic_synnera_notifications,
+                            contentDescription = "Notifications",
+                            showBadge = true,
+                            testTag = "top_action_bell",
+                            onClick = { bellClicks++ },
+                        ),
+                        SynneraTopBarAction(
+                            id = "profile",
+                            iconRes = R.drawable.ic_synnera_profile,
+                            contentDescription = "Profile",
+                            testTag = "top_action_profile",
+                            onClick = { profileClicks++ },
+                        ),
+                    ),
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithText("Synnera Party").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Back")
+            .assertHeightIsAtLeast(48.dp)
+            .assertWidthIsAtLeast(48.dp)
+            .performClick()
+        composeTestRule.onNodeWithTag("top_action_bell")
+            .assertHeightIsAtLeast(48.dp)
+            .assertWidthIsAtLeast(48.dp)
+            .performClick()
+        composeTestRule.onNodeWithTag("top_action_profile")
+            .assertHeightIsAtLeast(48.dp)
+            .assertWidthIsAtLeast(48.dp)
+            .performClick()
+        composeTestRule.waitForIdle()
+
+        assertEquals(1, backClicks)
+        assertEquals(1, bellClicks)
+        assertEquals(1, profileClicks)
+    }
+
+    @Test
+    fun bottomBarSwitchesSelectionAndEnforces48DpTouchTargetsIncludingCentreAction() {
+        var selectedId by mutableStateOf("home")
+
+        composeTestRule.setContent {
+            SynneraTheme {
+                SynneraBottomBar(
+                    items = listOf(
+                        SynneraBottomBarItem(
+                            id = "home",
+                            label = "Home",
+                            iconRes = R.drawable.ic_synnera_home,
+                            selected = selectedId == "home",
+                            testTag = "tab_home",
+                            onClick = { selectedId = "home" },
+                        ),
+                        SynneraBottomBarItem(
+                            id = "new",
+                            label = "New",
+                            iconRes = R.drawable.ic_synnera_add,
+                            selected = selectedId == "new",
+                            isPrimaryAction = true,
+                            testTag = "tab_new",
+                            onClick = { selectedId = "new" },
+                        ),
+                        SynneraBottomBarItem(
+                            id = "more",
+                            label = "More",
+                            iconRes = R.drawable.ic_synnera_more,
+                            selected = selectedId == "more",
+                            testTag = "tab_more",
+                            onClick = { selectedId = "more" },
+                        ),
+                    ),
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        for (tag in listOf("tab_home", "tab_new", "tab_more")) {
+            composeTestRule.onNodeWithTag(tag)
+                .assertHeightIsAtLeast(48.dp)
+                .assertWidthIsAtLeast(48.dp)
+        }
+        composeTestRule.onNodeWithTag("tab_home").assertIsSelected()
+
+        composeTestRule.onNodeWithTag("tab_new").performClick()
+        composeTestRule.waitForIdle()
+
+        assertEquals("new", selectedId)
+        composeTestRule.onNodeWithTag("tab_new").assertIsSelected()
+    }
+
+    @Test
+    fun placeholderDestinationShowsTitleDefaultMessageAndOptionalPartReference() {
+        composeTestRule.setContent {
+            SynneraTheme {
+                SynneraPlaceholderDestination(
+                    title = "Orders",
+                    partReference = "Phase 4",
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithText("Orders").assertIsDisplayed()
+        composeTestRule.onNodeWithText("This screen comes in a later part").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Phase 4").assertIsDisplayed()
     }
 }

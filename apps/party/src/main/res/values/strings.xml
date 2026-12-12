@@ -6,4 +6,26 @@
     <string name="party_signed_in_role_note">Role check comes in the next part</string>
     <string name="party_signed_in_dashboard_note">Dashboard comes in a later part</string>
     <string name="party_action_sign_out">Sign out</string>
+    <string name="party_nav_home">Home</string>
+    <string name="party_nav_orders">Orders</string>
+    <string name="party_nav_new">New</string>
+    <string name="party_nav_new_order_title">New Order</string>
+    <string name="party_nav_designs">Designs</string>
+    <string name="party_nav_more">More</string>
+    <string name="party_nav_rates">Rates</string>
+    <string name="party_nav_brochure">Brochure</string>
+    <string name="party_nav_announcements">Announcements</string>
+    <string name="party_nav_profile">Profile</string>
+    <string name="party_nav_notifications">Notifications</string>
+    <string name="party_home_welcome_title">Welcome, %1$s</string>
+    <string name="party_more_section_title">More options</string>
+    <string name="party_placeholder_ref_dashboard">Phase 4</string>
+    <string name="party_placeholder_ref_orders">Phase 4</string>
+    <string name="party_placeholder_ref_new_order">Phase 4</string>
+    <string name="party_placeholder_ref_designs">Phase 4</string>
+    <string name="party_placeholder_ref_rates">Phase 4</string>
+    <string name="party_placeholder_ref_brochure">Phase 4</string>
+    <string name="party_placeholder_ref_announcements">Phase 4</string>
+    <string name="party_placeholder_ref_profile">Part 3.3</string>
+    <string name="party_placeholder_ref_notifications">Phase 4</string>
 </resources>

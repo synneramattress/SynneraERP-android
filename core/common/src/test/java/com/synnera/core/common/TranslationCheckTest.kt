@@ -44,10 +44,13 @@ class TranslationCheckTest {
             "apps/party/src/main/res",
             "apps/party/src/envMain/res",
             "apps/party/src/envTest/res",
+            "apps/admin/src/main/res",
             "apps/admin/src/envMain/res",
             "apps/admin/src/envTest/res",
+            "apps/sales/src/main/res",
             "apps/sales/src/envMain/res",
             "apps/sales/src/envTest/res",
+            "apps/employee/src/main/res",
             "apps/employee/src/envMain/res",
             "apps/employee/src/envTest/res",
         )

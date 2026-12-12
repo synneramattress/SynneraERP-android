@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sales_nav_home">Home</string>
+    <string name="sales_nav_customers">Customers</string>
+    <string name="sales_nav_prospects">Prospects</string>
+    <string name="sales_nav_orders">Orders</string>
+    <string name="sales_nav_follow_ups">Follow-ups</string>
+    <string name="sales_nav_commission">Commission</string>
+    <string name="sales_nav_profile">Profile</string>
+</resources>

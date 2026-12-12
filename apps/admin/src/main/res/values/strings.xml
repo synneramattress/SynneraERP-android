@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_nav_home">Home</string>
+    <string name="admin_nav_orders">Orders</string>
+    <string name="admin_nav_parties">Parties</string>
+    <string name="admin_nav_products_and_rates">Products and Rates</string>
+    <string name="admin_nav_purchase">Purchase</string>
+    <string name="admin_nav_stock">Stock</string>
+    <string name="admin_nav_finance">Finance</string>
+    <string name="admin_nav_reports">Reports</string>
+    <string name="admin_nav_settings">Settings</string>
+</resources>

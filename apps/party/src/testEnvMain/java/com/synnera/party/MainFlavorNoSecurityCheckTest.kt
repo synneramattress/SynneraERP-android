@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.synnera.core.designsystem.theme.SynneraTheme
 import com.synnera.core.domain.AccessDecision
@@ -67,8 +68,8 @@ class MainFlavorNoSecurityCheckTest {
             appName = "Synnera Party",
             applicationId = "com.synnera.party",
             environment = SynneraEnvironment.MAIN,
-            versionName = "0.1.9",
-            versionCode = 9,
+            versionName = "0.2.0",
+            versionCode = 10,
         )
 
         composeRule.setContent {
@@ -83,7 +84,12 @@ class MainFlavorNoSecurityCheckTest {
         }
 
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("signed_in_sign_out_button").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("party_security_check_entry_button").assertDoesNotExist()
+        composeRule.onNodeWithText("Security check (Test only)").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("party_top_bar_profile").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("party_profile_sign_out_button").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("party_security_check_entry_button").assertDoesNotExist()
         composeRule.onNodeWithText("Security check (Test only)").assertDoesNotExist()
     }

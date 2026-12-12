@@ -6,4 +6,26 @@
     <string name="party_signed_in_role_note">રોલ તપાસ આગામી ભાગમાં આવશે</string>
     <string name="party_signed_in_dashboard_note">ડેશબોર્ડ આગળના ભાગમાં આવશે</string>
     <string name="party_action_sign_out">સાઇન આઉટ</string>
+    <string name="party_nav_home">હોમ</string>
+    <string name="party_nav_orders">ઓર્ડર</string>
+    <string name="party_nav_new">નવો</string>
+    <string name="party_nav_new_order_title">નવો ઓર્ડર</string>
+    <string name="party_nav_designs">ડિઝાઇન</string>
+    <string name="party_nav_more">વધુ</string>
+    <string name="party_nav_rates">દર</string>
+    <string name="party_nav_brochure">બ્રોશર</string>
+    <string name="party_nav_announcements">જાહેરાતો</string>
+    <string name="party_nav_profile">પ્રોફાઇલ</string>
+    <string name="party_nav_notifications">સૂચનાઓ</string>
+    <string name="party_home_welcome_title">સ્વાગત છે, %1$s</string>
+    <string name="party_more_section_title">વધુ વિકલ્પો</string>
+    <string name="party_placeholder_ref_dashboard">તબક્કો 4</string>
+    <string name="party_placeholder_ref_orders">તબક્કો 4</string>
+    <string name="party_placeholder_ref_new_order">તબક્કો 4</string>
+    <string name="party_placeholder_ref_designs">તબક્કો 4</string>
+    <string name="party_placeholder_ref_rates">તબક્કો 4</string>
+    <string name="party_placeholder_ref_brochure">તબક્કો 4</string>
+    <string name="party_placeholder_ref_announcements">તબક્કો 4</string>
+    <string name="party_placeholder_ref_profile">ભાગ 3.3</string>
+    <string name="party_placeholder_ref_notifications">તબક્કો 4</string>
 </resources>

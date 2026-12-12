@@ -9,16 +9,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.compose.rememberNavController
 import com.synnera.core.designsystem.component.SynneraTextButton
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.VerifiedSessionAccess
 import com.synnera.party.R
 import com.synnera.party.feature.securitycheck.ui.SecurityCheckRoute
+import com.synnera.party.navigation.PartyNavHost
 
 /**
  * Test-flavor signed-in content for Synnera Party.
  *
- * Adds the Test-only "Security check (Test only)" entry button and screen.
+ * Mounts the verified Party navigation graph and injects the Test-only
+ * "Security check (Test only)" button strictly inside the Profile placeholder screen.
  * This file exists strictly inside apps/party/src/envTest and is never compiled into envMain.
  */
 @Composable
@@ -29,6 +32,7 @@ internal fun PartyReadyContent(
     onSignOutClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val navController = rememberNavController()
     var showSecurityCheck by rememberSaveable { mutableStateOf(false) }
 
     if (showSecurityCheck) {
@@ -41,13 +45,14 @@ internal fun PartyReadyContent(
             modifier = modifier,
         )
     } else {
-        PartySignedInScreen(
+        PartyNavHost(
             appInfo = appInfo,
-            profile = access.profile,
+            access = access,
             backendProjectId = backendProjectId,
             onSignOutClick = onSignOutClick,
+            navController = navController,
             modifier = modifier,
-            extraActions = {
+            profileExtraActions = {
                 SynneraTextButton(
                     text = stringResource(id = R.string.party_test_security_check_entry),
                     onClick = { showSecurityCheck = true },

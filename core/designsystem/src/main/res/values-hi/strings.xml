@@ -23,4 +23,6 @@
     <string name="action_open_component_gallery">कंपोनेंट गैलरी</string>
     <string name="label_backend_project">बैकएंड प्रोजेक्ट</string>
     <string name="backend_not_connected">अभी कनेक्ट नहीं है</string>
+    <string name="placeholder_comes_in_later_part">यह स्क्रीन आगे के भाग में आएगी</string>
+    <string name="placeholder_badge_coming_soon">जल्द आ रहा है</string>
 </resources>

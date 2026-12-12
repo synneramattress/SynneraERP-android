@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="employee_nav_home">Home</string>
+    <string name="employee_nav_production">Production</string>
+    <string name="employee_nav_stock_check">Stock Check</string>
+    <string name="employee_nav_notifications">Notifications</string>
+    <string name="employee_nav_profile">Profile</string>
+</resources>

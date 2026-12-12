@@ -1,6 +1,7 @@
 package com.synnera.party.feature.auth.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.synnera.core.auth.LoginScreen
@@ -56,13 +57,15 @@ fun PartyAuthRoot(
         }
 
         is SessionUiState.Ready -> {
-            PartyReadyContent(
-                appInfo = appInfo,
-                access = sessionState.access,
-                backendProjectId = backendProjectId,
-                onSignOutClick = onSignOutClick,
-                modifier = modifier,
-            )
+            key(sessionState.access.uid) {
+                PartyReadyContent(
+                    appInfo = appInfo,
+                    access = sessionState.access,
+                    backendProjectId = backendProjectId,
+                    onSignOutClick = onSignOutClick,
+                    modifier = modifier,
+                )
+            }
         }
 
         is SessionUiState.Blocked -> {

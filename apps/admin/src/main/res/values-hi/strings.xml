@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_nav_home">होम</string>
+    <string name="admin_nav_orders">ऑर्डर</string>
+    <string name="admin_nav_parties">पार्टियाँ</string>
+    <string name="admin_nav_products_and_rates">उत्पाद और रेट</string>
+    <string name="admin_nav_purchase">खरीद</string>
+    <string name="admin_nav_stock">स्टॉक</string>
+    <string name="admin_nav_finance">वित्त</string>
+    <string name="admin_nav_reports">रिपोर्ट्स</string>
+    <string name="admin_nav_settings">सेटिंग्स</string>
+</resources>

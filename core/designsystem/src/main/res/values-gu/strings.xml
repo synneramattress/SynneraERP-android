@@ -23,4 +23,6 @@
     <string name="action_open_component_gallery">કમ્પોનન્ટ ગેલેરી</string>
     <string name="label_backend_project">બેકએન્ડ પ્રોજેક્ટ</string>
     <string name="backend_not_connected">હજી કનેક્ટ થયું નથી</string>
+    <string name="placeholder_comes_in_later_part">આ સ્ક્રીન આગળના ભાગમાં આવશે</string>
+    <string name="placeholder_badge_coming_soon">ટૂંક સમયમાં</string>
 </resources>

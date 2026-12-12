@@ -6,4 +6,26 @@
     <string name="party_signed_in_role_note">रोल जांच अगले भाग में आएगी</string>
     <string name="party_signed_in_dashboard_note">डैशबोर्ड आगे के भाग में आएगा</string>
     <string name="party_action_sign_out">साइन आउट</string>
+    <string name="party_nav_home">होम</string>
+    <string name="party_nav_orders">ऑर्डर</string>
+    <string name="party_nav_new">नया</string>
+    <string name="party_nav_new_order_title">नया ऑर्डर</string>
+    <string name="party_nav_designs">डिज़ाइन</string>
+    <string name="party_nav_more">अधिक</string>
+    <string name="party_nav_rates">रेट</string>
+    <string name="party_nav_brochure">ब्रोशर</string>
+    <string name="party_nav_announcements">घोषणाएँ</string>
+    <string name="party_nav_profile">प्रोफ़ाइल</string>
+    <string name="party_nav_notifications">सूचनाएँ</string>
+    <string name="party_home_welcome_title">स्वागत है, %1$s</string>
+    <string name="party_more_section_title">अन्य विकल्प</string>
+    <string name="party_placeholder_ref_dashboard">चरण 4</string>
+    <string name="party_placeholder_ref_orders">चरण 4</string>
+    <string name="party_placeholder_ref_new_order">चरण 4</string>
+    <string name="party_placeholder_ref_designs">चरण 4</string>
+    <string name="party_placeholder_ref_rates">चरण 4</string>
+    <string name="party_placeholder_ref_brochure">चरण 4</string>
+    <string name="party_placeholder_ref_announcements">चरण 4</string>
+    <string name="party_placeholder_ref_profile">भाग 3.3</string>
+    <string name="party_placeholder_ref_notifications">चरण 4</string>
 </resources>
