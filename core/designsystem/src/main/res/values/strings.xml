@@ -8,4 +8,17 @@
     <string name="label_version_name">Version name</string>
     <string name="label_version_code">Version code</string>
     <string name="label_application_id">Application ID</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_back">Back</string>
+    <string name="state_loading">Loading…</string>
+    <string name="state_error_generic">Something went wrong. Please try again.</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_search_icon">Search</string>
+    <string name="hint_search">Search</string>
+    <string name="action_open_component_gallery">Component gallery</string>
 </resources>

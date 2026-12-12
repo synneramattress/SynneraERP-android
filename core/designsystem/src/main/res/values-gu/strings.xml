@@ -8,4 +8,17 @@
     <string name="label_version_name">આવૃત્તિ નામ</string>
     <string name="label_version_code">આવૃત્તિ કોડ</string>
     <string name="label_application_id">એપ્લિકેશન આઈડી</string>
+    <string name="action_retry">ફરી પ્રયાસ કરો</string>
+    <string name="action_cancel">રદ કરો</string>
+    <string name="action_ok">બરાબર</string>
+    <string name="action_confirm">પુષ્ટિ કરો</string>
+    <string name="action_back">પાછા</string>
+    <string name="state_loading">લોડ થઈ રહ્યું છે…</string>
+    <string name="state_error_generic">કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="cd_show_password">પાસવર્ડ બતાવો</string>
+    <string name="cd_hide_password">પાસવર્ડ છુપાવો</string>
+    <string name="cd_clear_search">શોધ સાફ કરો</string>
+    <string name="cd_search_icon">શોધો</string>
+    <string name="hint_search">શોધો</string>
+    <string name="action_open_component_gallery">કમ્પોનન્ટ ગેલેરી</string>
 </resources>

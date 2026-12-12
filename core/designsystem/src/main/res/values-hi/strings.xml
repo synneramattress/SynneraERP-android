@@ -8,4 +8,17 @@
     <string name="label_version_name">संस्करण नाम</string>
     <string name="label_version_code">संस्करण कोड</string>
     <string name="label_application_id">एप्लिकेशन आईडी</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_ok">ठीक है</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_back">वापस</string>
+    <string name="state_loading">लोड हो रहा है…</string>
+    <string name="state_error_generic">कुछ गलत हो गया। कृपया पुनः प्रयास करें।</string>
+    <string name="cd_show_password">पासवर्ड दिखाएँ</string>
+    <string name="cd_hide_password">पासवर्ड छिपाएँ</string>
+    <string name="cd_clear_search">खोज साफ़ करें</string>
+    <string name="cd_search_icon">खोजें</string>
+    <string name="hint_search">खोजें</string>
+    <string name="action_open_component_gallery">कंपोनेंट गैलरी</string>
 </resources>

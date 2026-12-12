@@ -11,7 +11,7 @@ This document defines the module structure, boundaries, and working rules for al
 | `:core:domain` | Pure Kotlin / JVM library | Shared pure-Kotlin types (`SynneraResult`, `SynneraAppInfo`, `SynneraEnvironment`, `SynneraVersionFormatter`), plus future business models, business rules, repository **interfaces**, and use cases. Zero Android, Compose, or Firebase code. |
 | `:core:common` | Android library | Shared Android-specific helpers, base manifest theme (`Theme.Synnera`), and architecture/translation tests. |
 | `:core:data` | Android library | Future repository **implementations**, Firebase / Firestore data access, and local storage. |
-| `:core:designsystem` | Android library | Official Synnera brand theme (`SynneraTheme`, Light/Dark/System modes, `#330066` purple, `#FFD700` gold, `SynneraExtendedColors`, spacing, shapes, system-font typography), shared placeholder screen, and future reusable Compose components (Part 1.4). |
+| `:core:designsystem` | Android library | Official Synnera brand theme (`SynneraTheme`, Light/Dark/System modes, `#330066` purple, `#FFD700` gold, `SynneraExtendedColors`, spacing, shapes, system-font typography), reusable Compose UI component library (buttons, text/search fields, cards, section headers, key-value rows, status badges, loading/error/empty/result state views, dialogs, `SynneraScreen`), shared placeholder screen, and test-only `SynneraComponentGallery`. |
 | `:apps:party` | Android app | Synnera Party app (`com.synnera.party` / `com.synnera.party.test`). |
 | `:apps:admin` | Android app | Synnera Admin app (`com.synnera.admin` / `com.synnera.admin.test`). |
 | `:apps:sales` | Android app | Synnera Sales app (`com.synnera.sales` / `com.synnera.sales.test`). |

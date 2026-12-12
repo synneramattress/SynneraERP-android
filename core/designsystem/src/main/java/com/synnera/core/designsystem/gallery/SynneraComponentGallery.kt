@@ -1,0 +1,314 @@
+package com.synnera.core.designsystem.gallery
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardType
+import com.synnera.core.designsystem.component.SynneraCard
+import com.synnera.core.designsystem.component.SynneraConfirmDialog
+import com.synnera.core.designsystem.component.SynneraDangerButton
+import com.synnera.core.designsystem.component.SynneraEmptyState
+import com.synnera.core.designsystem.component.SynneraInfoDialog
+import com.synnera.core.designsystem.component.SynneraKeyValueRow
+import com.synnera.core.designsystem.component.SynneraPrimaryButton
+import com.synnera.core.designsystem.component.SynneraResultContent
+import com.synnera.core.designsystem.component.SynneraScreen
+import com.synnera.core.designsystem.component.SynneraSearchField
+import com.synnera.core.designsystem.component.SynneraSecondaryButton
+import com.synnera.core.designsystem.component.SynneraSectionHeader
+import com.synnera.core.designsystem.component.SynneraStatusBadge
+import com.synnera.core.designsystem.component.SynneraStatusType
+import com.synnera.core.designsystem.component.SynneraTextButton
+import com.synnera.core.designsystem.component.SynneraTextField
+import com.synnera.core.designsystem.theme.SynneraTheme
+import com.synnera.core.domain.SynneraResult
+
+/**
+ * Test-only interactive showcase of every shared Synnera design system component.
+ * Accessible only when running in the Test environment.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SynneraComponentGallery(
+    onBackClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val spacing = SynneraTheme.spacing
+
+    var buttonTapCount by rememberSaveable { mutableIntStateOf(0) }
+    var cardTapCount by rememberSaveable { mutableIntStateOf(0) }
+    var nameInput by rememberSaveable { mutableStateOf("") }
+    var passwordInput by rememberSaveable { mutableStateOf("Synnera123") }
+    var notesInput by rememberSaveable { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("Orthopedic") }
+    var resultMode by rememberSaveable { mutableIntStateOf(0) } // 0=Loading, 1=Error, 2=Success
+    var emptyActionCount by rememberSaveable { mutableIntStateOf(0) }
+    var dialogStatus by rememberSaveable { mutableStateOf("No dialog action yet") }
+    var showStandardConfirm by remember { mutableStateOf(false) }
+    var showDangerConfirm by remember { mutableStateOf(false) }
+    var showInfoDialog by remember { mutableStateOf(false) }
+
+    val activeResult: SynneraResult<String> = when (resultMode) {
+        0 -> SynneraResult.Loading
+        1 -> SynneraResult.Error(message = "Could not load sample data. Tap Retry to recover.")
+        else -> SynneraResult.Success("Sample data loaded cleanly via SynneraResultContent.")
+    }
+
+    SynneraScreen(
+        title = "Component gallery",
+        onBackClick = onBackClick,
+        modifier = modifier.testTag("component_gallery_screen"),
+    ) {
+        // 1. Buttons
+        SynneraSectionHeader(
+            title = "Buttons",
+            actionText = "Reset ($buttonTapCount)",
+            onActionClick = { buttonTapCount = 0 },
+        )
+        SynneraCard {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.medium)) {
+                Text(
+                    text = "Enabled taps: $buttonTapCount",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                SynneraPrimaryButton(
+                    text = "Primary button (full width)",
+                    onClick = { buttonTapCount++ },
+                    fullWidth = true,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                    verticalArrangement = Arrangement.spacedBy(spacing.small),
+                ) {
+                    SynneraSecondaryButton(text = "Secondary", onClick = { buttonTapCount++ })
+                    SynneraTextButton(text = "Text", onClick = { buttonTapCount++ })
+                    SynneraDangerButton(text = "Danger", onClick = { buttonTapCount++ })
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Text(
+                    text = "Disabled states",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                    verticalArrangement = Arrangement.spacedBy(spacing.small),
+                ) {
+                    SynneraPrimaryButton(text = "Primary", onClick = {}, enabled = false)
+                    SynneraSecondaryButton(text = "Secondary", onClick = {}, enabled = false)
+                    SynneraTextButton(text = "Text", onClick = {}, enabled = false)
+                    SynneraDangerButton(text = "Danger", onClick = {}, enabled = false)
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Text(
+                    text = "Loading states (clicks blocked)",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                    verticalArrangement = Arrangement.spacedBy(spacing.small),
+                ) {
+                    SynneraPrimaryButton(text = "Saving", onClick = { buttonTapCount++ }, loading = true)
+                    SynneraSecondaryButton(text = "Syncing", onClick = { buttonTapCount++ }, loading = true)
+                    SynneraDangerButton(text = "Deleting", onClick = { buttonTapCount++ }, loading = true)
+                }
+            }
+        }
+
+        // 2. Text inputs
+        SynneraSectionHeader(title = "Text inputs")
+        SynneraCard {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.medium)) {
+                SynneraSearchField(
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it },
+                )
+                SynneraTextField(
+                    value = nameInput,
+                    onValueChange = { nameInput = it },
+                    label = "Party name",
+                    hint = "Enter dealer or shop name",
+                    supportingText = "Supports single-line text input",
+                )
+                SynneraTextField(
+                    value = passwordInput,
+                    onValueChange = { passwordInput = it },
+                    label = "Password",
+                    isPassword = true,
+                    supportingText = "Tap the eye icon to show or hide",
+                )
+                SynneraTextField(
+                    value = "",
+                    onValueChange = {},
+                    label = "Phone number",
+                    keyboardType = KeyboardType.Phone,
+                    errorText = "Please enter a valid 10-digit mobile number",
+                )
+                SynneraTextField(
+                    value = notesInput,
+                    onValueChange = { notesInput = it },
+                    label = "Delivery notes",
+                    hint = "Multi-line remarks",
+                    singleLine = false,
+                    maxLines = 3,
+                )
+            }
+        }
+
+        // 3. Cards & key-value rows
+        SynneraSectionHeader(title = "Cards and key-value rows")
+        SynneraCard(onClick = { cardTapCount++ }) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.small)) {
+                Text(
+                    text = "Clickable card (tapped $cardTapCount times)",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                SynneraKeyValueRow(
+                    label = "Distributor",
+                    value = "Synnera Mattress LLP, Morbi",
+                )
+                SynneraKeyValueRow(
+                    label = "Long wrapped label example",
+                    value = "Wraps cleanly on narrow screens and large font sizes without clipping",
+                )
+            }
+        }
+
+        // 4. Status badges
+        SynneraSectionHeader(title = "Status badges")
+        SynneraCard {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                verticalArrangement = Arrangement.spacedBy(spacing.small),
+            ) {
+                SynneraStatusBadge(text = "Success", type = SynneraStatusType.Success)
+                SynneraStatusBadge(text = "Warning", type = SynneraStatusType.Warning)
+                SynneraStatusBadge(text = "Info", type = SynneraStatusType.Info)
+                SynneraStatusBadge(text = "Error", type = SynneraStatusType.Error)
+                SynneraStatusBadge(text = "Neutral", type = SynneraStatusType.Neutral)
+                SynneraStatusBadge(text = "Gold", type = SynneraStatusType.Gold)
+            }
+        }
+
+        // 5. State screens
+        SynneraSectionHeader(title = "State screens")
+        SynneraCard {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.medium)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                    verticalArrangement = Arrangement.spacedBy(spacing.small),
+                ) {
+                    SynneraSecondaryButton(text = "Loading", onClick = { resultMode = 0 })
+                    SynneraSecondaryButton(text = "Error", onClick = { resultMode = 1 })
+                    SynneraSecondaryButton(text = "Content", onClick = { resultMode = 2 })
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SynneraResultContent(
+                    result = activeResult,
+                    onRetry = { resultMode = 2 },
+                ) { loadedText ->
+                    Text(
+                        text = loadedText,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SynneraEmptyState(
+                    title = "No items yet",
+                    message = "Empty state preview. Action taps: $emptyActionCount",
+                    actionLabel = "Refresh",
+                    onAction = { emptyActionCount++ },
+                )
+            }
+        }
+
+        // 6. Dialogs
+        SynneraSectionHeader(title = "Dialogs")
+        SynneraCard {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.medium)) {
+                Text(
+                    text = dialogStatus,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                    verticalArrangement = Arrangement.spacedBy(spacing.small),
+                ) {
+                    SynneraPrimaryButton(
+                        text = "Confirm dialog",
+                        onClick = { showStandardConfirm = true },
+                    )
+                    SynneraDangerButton(
+                        text = "Danger dialog",
+                        onClick = { showDangerConfirm = true },
+                    )
+                    SynneraSecondaryButton(
+                        text = "Info dialog",
+                        onClick = { showInfoDialog = true },
+                    )
+                }
+            }
+        }
+    }
+
+    if (showStandardConfirm) {
+        SynneraConfirmDialog(
+            title = "Confirm action",
+            message = "This demonstrates the standard Synnera confirmation dialog.",
+            onConfirm = {
+                dialogStatus = "Standard dialog confirmed"
+                showStandardConfirm = false
+            },
+            onDismiss = {
+                dialogStatus = "Standard dialog cancelled"
+                showStandardConfirm = false
+            },
+        )
+    }
+
+    if (showDangerConfirm) {
+        SynneraConfirmDialog(
+            title = "Delete draft?",
+            message = "This demonstrates the dangerous confirmation dialog style.",
+            confirmText = "Delete",
+            isDangerous = true,
+            onConfirm = {
+                dialogStatus = "Dangerous dialog confirmed"
+                showDangerConfirm = false
+            },
+            onDismiss = {
+                dialogStatus = "Dangerous dialog cancelled"
+                showDangerConfirm = false
+            },
+        )
+    }
+
+    if (showInfoDialog) {
+        SynneraInfoDialog(
+            title = "Synnera Design System",
+            message = "All shared components follow Light, Dark, and System Default themes.",
+            onDismiss = {
+                dialogStatus = "Info dialog closed"
+                showInfoDialog = false
+            },
+        )
+    }
+}
