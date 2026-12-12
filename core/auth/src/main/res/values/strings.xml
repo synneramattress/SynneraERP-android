@@ -17,4 +17,25 @@
     <string name="auth_error_too_many_requests">Too many attempts. Please wait a few minutes and try again.</string>
     <string name="auth_error_unknown">Could not sign in. Please try again.</string>
     <string name="auth_info_password_reset_sent">If this email is registered, a password reset link has been sent. Check your inbox.</string>
+    <string name="auth_session_checking">Checking your account…</string>
+    <string name="auth_blocked_title">Access unavailable</string>
+    <string name="auth_error_not_provisioned">Your account is not provisioned in Synnera. Please contact Synnera Admin.</string>
+    <string name="auth_error_unrecognized_role">Your account role is not recognized. Please contact Synnera Admin.</string>
+    <string name="auth_error_wrong_app_party">This account is not a Party account. Please use the correct Synnera app for your role.</string>
+    <string name="auth_error_wrong_app_admin">This account is not an Admin account. Please use the correct Synnera app for your role.</string>
+    <string name="auth_error_wrong_app_sales">This account is not a Sales account. Please use the correct Synnera app for your role.</string>
+    <string name="auth_error_wrong_app_employee">This account is not an Employee account. Please use the correct Synnera app for your role.</string>
+    <string name="auth_error_permission_denied">Could not verify your account. Please contact Synnera Admin.</string>
+    <string name="auth_error_profile_network">No internet connection. Please check your connection and try again.</string>
+    <string name="auth_error_profile_unknown">Could not load your account. Please try again.</string>
+    <string name="auth_action_back_to_login">Back to login</string>
+    <string name="auth_action_sign_out">Sign out</string>
+    <string name="auth_role_admin">Admin</string>
+    <string name="auth_role_party">Party</string>
+    <string name="auth_role_salesperson">Salesperson</string>
+    <string name="auth_role_employee">Employee</string>
+    <string name="auth_signed_in_title">Signed in</string>
+    <string name="auth_signed_in_account_label">Account</string>
+    <string name="auth_signed_in_role_label">Role</string>
+    <string name="auth_signed_in_unavailable">Unavailable</string>
 </resources>

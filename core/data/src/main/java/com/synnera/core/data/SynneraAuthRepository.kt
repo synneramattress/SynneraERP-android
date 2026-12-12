@@ -1,7 +1,6 @@
 package com.synnera.core.data
 
 import android.content.Context
-import com.google.android.gms.tasks.Task
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.synnera.core.domain.AuthError
@@ -9,10 +8,7 @@ import com.synnera.core.domain.AuthRepository
 import com.synnera.core.domain.AuthUser
 import com.synnera.core.domain.SynneraResult
 import com.synnera.core.domain.toSynneraError
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.suspendCancellableCoroutine
 
 /**
  * Firebase Authentication implementation of AuthRepository.
@@ -73,17 +69,6 @@ class SynneraAuthRepository(
                 ?: FirebaseApp.initializeApp(appContext)
                 ?: error("FirebaseApp could not be initialised. Verify google-services.json configuration.")
             return SynneraAuthRepository(FirebaseAuth.getInstance(firebaseApp))
-        }
-    }
-}
-
-private suspend fun <T> Task<T>.awaitTask(): T = suspendCancellableCoroutine { continuation ->
-    addOnCompleteListener { completedTask ->
-        val exception = completedTask.exception
-        when {
-            exception != null -> continuation.resumeWithException(exception)
-            completedTask.isCanceled -> continuation.cancel()
-            else -> continuation.resume(completedTask.result)
         }
     }
 }

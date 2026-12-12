@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
  */
 class LoginViewModel(
     private val authRepository: AuthRepository,
+    private val onSignInSuccess: (com.synnera.core.domain.AuthUser) -> Unit = {},
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -106,6 +107,7 @@ class LoginViewModel(
                             signedInUser = result.data,
                         )
                     }
+                    onSignInSuccess(result.data)
                 }
                 is SynneraResult.Error -> {
                     _uiState.update {
@@ -182,6 +184,10 @@ class LoginViewModel(
         _uiState.value = LoginUiState(signedInUser = null)
     }
 
+    fun clearSessionState() {
+        _uiState.value = LoginUiState(signedInUser = null)
+    }
+
     private fun AuthError.toMessageKey(): LoginMessageKey = when (this) {
         AuthError.InvalidCredentials -> LoginMessageKey.INVALID_CREDENTIALS
         AuthError.UserDisabled -> LoginMessageKey.USER_DISABLED
@@ -191,14 +197,17 @@ class LoginViewModel(
     }
 
     companion object {
-        fun factory(authRepository: AuthRepository): ViewModelProvider.Factory =
+        fun factory(
+            authRepository: AuthRepository,
+            onSignInSuccess: (com.synnera.core.domain.AuthUser) -> Unit = {},
+        ): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     require(modelClass.isAssignableFrom(LoginViewModel::class.java)) {
                         "Unknown ViewModel class: ${modelClass.name}"
                     }
-                    return LoginViewModel(authRepository) as T
+                    return LoginViewModel(authRepository, onSignInSuccess) as T
                 }
             }
     }

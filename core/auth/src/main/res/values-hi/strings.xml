@@ -17,4 +17,25 @@
     <string name="auth_error_too_many_requests">बहुत अधिक प्रयास किए गए हैं। कृपया कुछ मिनट प्रतीक्षा करें और फिर प्रयास करें।</string>
     <string name="auth_error_unknown">साइन इन नहीं हो सका। कृपया फिर प्रयास करें।</string>
     <string name="auth_info_password_reset_sent">यदि यह ईमेल पंजीकृत है, तो पासवर्ड रीसेट लिंक भेज दिया गया है। कृपया अपना इनबॉक्स जांचें।</string>
+    <string name="auth_session_checking">आपका खाता जांचा जा रहा है…</string>
+    <string name="auth_blocked_title">प्रवेश उपलब्ध नहीं है</string>
+    <string name="auth_error_not_provisioned">आपका खाता Synnera में प्रोविज़न नहीं है। कृपया Synnera Admin से संपर्क करें।</string>
+    <string name="auth_error_unrecognized_role">आपके खाते का रोल पहचाना नहीं गया। कृपया Synnera Admin से संपर्क करें।</string>
+    <string name="auth_error_wrong_app_party">यह खाता पार्टी खाता नहीं है। कृपया अपने रोल के लिए सही Synnera ऐप का उपयोग करें।</string>
+    <string name="auth_error_wrong_app_admin">यह खाता एडमिन खाता नहीं है। कृपया अपने रोल के लिए सही Synnera ऐप का उपयोग करें।</string>
+    <string name="auth_error_wrong_app_sales">यह खाता सेल्स खाता नहीं है। कृपया अपने रोल के लिए सही Synnera ऐप का उपयोग करें।</string>
+    <string name="auth_error_wrong_app_employee">यह खाता कर्मचारी खाता नहीं है। कृपया अपने रोल के लिए सही Synnera ऐप का उपयोग करें।</string>
+    <string name="auth_error_permission_denied">आपका खाता सत्यापित नहीं हो सका। कृपया Synnera Admin से संपर्क करें।</string>
+    <string name="auth_error_profile_network">इंटरनेट कनेक्शन नहीं है। कृपया अपना कनेक्शन जांचें और फिर प्रयास करें।</string>
+    <string name="auth_error_profile_unknown">आपका खाता लोड नहीं हो सका। कृपया फिर प्रयास करें।</string>
+    <string name="auth_action_back_to_login">लॉगिन पर वापस जाएं</string>
+    <string name="auth_action_sign_out">साइन आउट</string>
+    <string name="auth_role_admin">एडमिन</string>
+    <string name="auth_role_party">पार्टी</string>
+    <string name="auth_role_salesperson">सेल्सपर्सन</string>
+    <string name="auth_role_employee">कर्मचारी</string>
+    <string name="auth_signed_in_title">साइन इन किया गया</string>
+    <string name="auth_signed_in_account_label">खाता</string>
+    <string name="auth_signed_in_role_label">रोल</string>
+    <string name="auth_signed_in_unavailable">उपलब्ध नहीं</string>
 </resources>

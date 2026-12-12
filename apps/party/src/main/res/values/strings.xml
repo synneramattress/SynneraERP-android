@@ -4,5 +4,6 @@
     <string name="party_signed_in_email_label">Account email</string>
     <string name="party_signed_in_email_unavailable">Unavailable</string>
     <string name="party_signed_in_role_note">Role check comes in the next part</string>
+    <string name="party_signed_in_dashboard_note">Dashboard comes in a later part</string>
     <string name="party_action_sign_out">Sign out</string>
 </resources>

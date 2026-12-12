@@ -17,4 +17,25 @@
     <string name="auth_error_too_many_requests">ઘણા બધા પ્રયાસો થયા છે. કૃપા કરીને થોડી મિનિટો રાહ જુઓ અને ફરી પ્રયાસ કરો.</string>
     <string name="auth_error_unknown">સાઇન ઇન થઈ શક્યું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
     <string name="auth_info_password_reset_sent">જો આ ઇમેઇલ નોંધાયેલું હોય, તો પાસવર્ડ રીસેટ લિંક મોકલવામાં આવી છે. તમારું ઇનબોક્સ તપાસો.</string>
+    <string name="auth_session_checking">તમારું ખાતું તપાસાઈ રહ્યું છે…</string>
+    <string name="auth_blocked_title">પ્રવેશ ઉપલબ્ધ નથી</string>
+    <string name="auth_error_not_provisioned">તમારું ખાતું Synnera માં પ્રોવિઝન થયેલું નથી. કૃપા કરીને Synnera Admin નો સંપર્ક કરો.</string>
+    <string name="auth_error_unrecognized_role">તમારા ખાતાનો રોલ ઓળખાયો નથી. કૃપા કરીને Synnera Admin નો સંપર્ક કરો.</string>
+    <string name="auth_error_wrong_app_party">આ ખાતું પાર્ટી ખાતું નથી. કૃપા કરીને તમારા રોલ માટે યોગ્ય Synnera એપ્લિકેશનનો ઉપયોગ કરો.</string>
+    <string name="auth_error_wrong_app_admin">આ ખાતું એડમિન ખાતું નથી. કૃપા કરીને તમારા રોલ માટે યોગ્ય Synnera એપ્લિકેશનનો ઉપયોગ કરો.</string>
+    <string name="auth_error_wrong_app_sales">આ ખાતું સેલ્સ ખાતું નથી. કૃપા કરીને તમારા રોલ માટે યોગ્ય Synnera એપ્લિકેશનનો ઉપયોગ કરો.</string>
+    <string name="auth_error_wrong_app_employee">આ ખાતું કર્મચારી ખાતું નથી. કૃપા કરીને તમારા રોલ માટે યોગ્ય Synnera એપ્લિકેશનનો ઉપયોગ કરો.</string>
+    <string name="auth_error_permission_denied">તમારું ખાતું ચકાસી શકાયું નથી. કૃપા કરીને Synnera Admin નો સંપર્ક કરો.</string>
+    <string name="auth_error_profile_network">ઇન્ટરનેટ કનેક્શન નથી. કૃપા કરીને તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="auth_error_profile_unknown">તમારું ખાતું લોડ થઈ શક્યું નથી. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="auth_action_back_to_login">લૉગિન પર પાછા જાઓ</string>
+    <string name="auth_action_sign_out">સાઇન આઉટ</string>
+    <string name="auth_role_admin">એડમિન</string>
+    <string name="auth_role_party">પાર્ટી</string>
+    <string name="auth_role_salesperson">સેલ્સપર્સન</string>
+    <string name="auth_role_employee">કર્મચારી</string>
+    <string name="auth_signed_in_title">સાઇન ઇન થયેલ છે</string>
+    <string name="auth_signed_in_account_label">ખાતું</string>
+    <string name="auth_signed_in_role_label">રોલ</string>
+    <string name="auth_signed_in_unavailable">ઉપલબ્ધ નથી</string>
 </resources>

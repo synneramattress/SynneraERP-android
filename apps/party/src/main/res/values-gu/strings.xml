@@ -4,5 +4,6 @@
     <string name="party_signed_in_email_label">ખાતાનો ઇમેઇલ</string>
     <string name="party_signed_in_email_unavailable">ઉપલબ્ધ નથી</string>
     <string name="party_signed_in_role_note">રોલ તપાસ આગામી ભાગમાં આવશે</string>
+    <string name="party_signed_in_dashboard_note">ડેશબોર્ડ આગળના ભાગમાં આવશે</string>
     <string name="party_action_sign_out">સાઇન આઉટ</string>
 </resources>
