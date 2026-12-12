@@ -160,4 +160,32 @@ class LoginScreenUiTest {
             "If this email is registered, a password reset link has been sent. Check your inbox.",
         ).assertIsDisplayed()
     }
+
+    @Test
+    fun languageButtonDisplaysAndTriggersCallback() {
+        var languageClicks = 0
+
+        composeRule.setContent {
+            SynneraTheme {
+                LoginScreen(
+                    appName = "Synnera Party (Test)",
+                    uiState = LoginUiState(),
+                    onEmailChange = {},
+                    onPasswordChange = {},
+                    onLoginClick = {},
+                    onForgotPasswordClick = {},
+                    currentLanguageLabel = "English",
+                    onLanguageClick = { languageClicks++ },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("login_language_button")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(1, languageClicks)
+    }
 }

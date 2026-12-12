@@ -1,7 +1,11 @@
 package com.synnera.party.feature.auth.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.synnera.core.auth.LoginScreen
@@ -10,6 +14,9 @@ import com.synnera.core.auth.SessionBlockedScreen
 import com.synnera.core.auth.SessionLoadingScreen
 import com.synnera.core.auth.SessionUiState
 import com.synnera.core.designsystem.R as DesignSystemR
+import com.synnera.core.designsystem.component.SynneraLanguagePickerDialog
+import com.synnera.core.designsystem.component.displayLabel
+import com.synnera.core.domain.AppLanguage
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.SynneraAppType
 import com.synnera.core.domain.SynneraEnvironment
@@ -32,6 +39,8 @@ fun PartyAuthRoot(
     onSignOutClick: () -> Unit,
     onBackToLoginClick: () -> Unit,
     modifier: Modifier = Modifier,
+    currentLanguage: AppLanguage = AppLanguage.SYSTEM,
+    onLanguageSelected: (AppLanguage) -> Unit = {},
 ) {
     when (sessionState) {
         SessionUiState.Loading -> {
@@ -39,11 +48,21 @@ fun PartyAuthRoot(
         }
 
         SessionUiState.SignedOut -> {
+            var showLanguagePicker by rememberSaveable { mutableStateOf(false) }
             val environmentBadge = if (appInfo.environment == SynneraEnvironment.TEST) {
                 stringResource(id = DesignSystemR.string.environment_test)
             } else {
                 null
             }
+
+            if (showLanguagePicker) {
+                SynneraLanguagePickerDialog(
+                    selectedLanguage = currentLanguage,
+                    onSelectLanguage = onLanguageSelected,
+                    onDismiss = { showLanguagePicker = false },
+                )
+            }
+
             LoginScreen(
                 appName = appInfo.appName,
                 environmentLabel = environmentBadge,
@@ -52,6 +71,8 @@ fun PartyAuthRoot(
                 onPasswordChange = onPasswordChange,
                 onLoginClick = onLoginClick,
                 onForgotPasswordClick = onForgotPasswordClick,
+                currentLanguageLabel = currentLanguage.displayLabel(),
+                onLanguageClick = { showLanguagePicker = true },
                 modifier = modifier,
             )
         }
@@ -63,6 +84,8 @@ fun PartyAuthRoot(
                     access = sessionState.access,
                     backendProjectId = backendProjectId,
                     onSignOutClick = onSignOutClick,
+                    currentLanguage = currentLanguage,
+                    onLanguageSelected = onLanguageSelected,
                     modifier = modifier,
                 )
             }

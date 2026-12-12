@@ -14,6 +14,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
@@ -22,10 +24,15 @@ import com.synnera.core.designsystem.component.SynneraBottomBar
 import com.synnera.core.designsystem.component.SynneraBottomBarItem
 import com.synnera.core.designsystem.component.SynneraCard
 import com.synnera.core.designsystem.component.SynneraConfirmDialog
+import com.synnera.core.designsystem.component.SynneraConfirmDialogStyle
+import com.synnera.core.designsystem.component.SynneraCountBadge
 import com.synnera.core.designsystem.component.SynneraDangerButton
 import com.synnera.core.designsystem.component.SynneraEmptyState
+import com.synnera.core.designsystem.component.SynneraFilterChipRow
+import com.synnera.core.designsystem.component.SynneraFilterOption
 import com.synnera.core.designsystem.component.SynneraInfoDialog
 import com.synnera.core.designsystem.component.SynneraKeyValueRow
+import com.synnera.core.designsystem.component.SynneraLanguagePickerDialog
 import com.synnera.core.designsystem.component.SynneraPlaceholderDestination
 import com.synnera.core.designsystem.component.SynneraPrimaryButton
 import com.synnera.core.designsystem.component.SynneraResultContent
@@ -39,8 +46,14 @@ import com.synnera.core.designsystem.component.SynneraTextButton
 import com.synnera.core.designsystem.component.SynneraTextField
 import com.synnera.core.designsystem.component.SynneraTopBar
 import com.synnera.core.designsystem.component.SynneraTopBarAction
+import com.synnera.core.designsystem.component.displayLabel
+import com.synnera.core.designsystem.component.rememberDebouncedSearchQuery
 import com.synnera.core.designsystem.theme.SynneraTheme
+import com.synnera.core.domain.AppLanguage
+import com.synnera.core.domain.SynneraFormatters
 import com.synnera.core.domain.SynneraResult
+import com.synnera.core.domain.TextSearchMatcher
+import java.time.Instant
 
 /**
  * Test-only interactive showcase of every shared Synnera design system component.
@@ -68,6 +81,12 @@ fun SynneraComponentGallery(
     var showInfoDialog by remember { mutableStateOf(false) }
     var selectedGalleryTab by rememberSaveable { mutableStateOf("home") }
     var topBarTapMessage by rememberSaveable { mutableStateOf("No top bar action tapped yet") }
+    var galleryLanguage by rememberSaveable { mutableStateOf(AppLanguage.SYSTEM) }
+    var showLanguagePicker by remember { mutableStateOf(false) }
+    var selectedStatusFilter by rememberSaveable { mutableStateOf("all") }
+    var selectedMultiFilters by remember { mutableStateOf(setOf("ortho")) }
+    var galleryFilterQuery by rememberSaveable { mutableStateOf("") }
+    val debouncedGalleryQuery by rememberDebouncedSearchQuery(galleryFilterQuery)
 
     val activeResult: SynneraResult<String> = when (resultMode) {
         0 -> SynneraResult.Loading
@@ -349,6 +368,118 @@ fun SynneraComponentGallery(
             title = "Sample destination ($selectedGalleryTab)",
             partReference = "Phase 4",
         )
+
+        // 8. Language, Count Badges, Filter Chips, Debounced Search & Formatters
+        SynneraSectionHeader(title = "Language, badges, filters & formatters")
+        SynneraCard {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.medium)) {
+                SynneraKeyValueRow(
+                    label = "Selected language",
+                    value = galleryLanguage.displayLabel(),
+                )
+                SynneraSecondaryButton(
+                    text = "Open language picker",
+                    onClick = { showLanguagePicker = true },
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(text = "Badges:", style = MaterialTheme.typography.bodyMedium)
+                    SynneraCountBadge(count = 0)
+                    SynneraCountBadge(count = 5)
+                    SynneraCountBadge(count = 99)
+                    SynneraCountBadge(count = 120)
+                }
+
+                SynneraTopBar(
+                    title = "Bell count preview",
+                    notificationCount = 5,
+                    notificationContentDescription = "Notifications",
+                    onNotificationClick = { topBarTapMessage = "Count bell tapped" },
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                SynneraFilterChipRow(
+                    options = listOf(
+                        SynneraFilterOption("all", "All"),
+                        SynneraFilterOption("pending", "Pending"),
+                        SynneraFilterOption("dispatched", "Dispatched"),
+                        SynneraFilterOption("delivered", "Delivered"),
+                    ),
+                    selectedId = selectedStatusFilter,
+                    onSelect = { selectedStatusFilter = it },
+                )
+
+                SynneraFilterChipRow(
+                    options = listOf(
+                        SynneraFilterOption("ortho", "Orthopedic"),
+                        SynneraFilterOption("foam", "Memory Foam"),
+                        SynneraFilterOption("spring", "Pocket Spring"),
+                    ),
+                    selectedIds = selectedMultiFilters,
+                    onToggle = { id ->
+                        selectedMultiFilters = if (id in selectedMultiFilters) {
+                            selectedMultiFilters - id
+                        } else {
+                            selectedMultiFilters + id
+                        }
+                    },
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                val sampleCatalog = listOf(
+                    "Synnera Ortho Plus",
+                    "Synnera Pocket Spring",
+                    "स्प्रिंग मैट्रेस",
+                    "સ્પ્રિંગ ગાદલું",
+                )
+                SynneraSearchField(
+                    query = galleryFilterQuery,
+                    onQueryChange = { galleryFilterQuery = it },
+                    placeholder = "Filter catalog (300 ms debounce)",
+                )
+                val matchedItems = TextSearchMatcher.filterList(sampleCatalog, debouncedGalleryQuery) { it }
+                Text(
+                    text = "Matches (${matchedItems.size}): ${matchedItems.joinToString()}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                val sampleInstant = Instant.parse("2026-12-12T11:09:00Z") // 04:39 pm IST
+                SynneraKeyValueRow(
+                    label = "Date",
+                    value = SynneraFormatters.formatDate(sampleInstant),
+                )
+                SynneraKeyValueRow(
+                    label = "Date & time",
+                    value = SynneraFormatters.formatDateTime(sampleInstant),
+                )
+                SynneraKeyValueRow(
+                    label = "Amount (INR)",
+                    value = SynneraFormatters.formatAmountInr(123456.50),
+                )
+                SynneraKeyValueRow(
+                    label = "Indian number",
+                    value = SynneraFormatters.formatNumber(1234567L),
+                )
+            }
+        }
+    }
+
+    if (showLanguagePicker) {
+        SynneraLanguagePickerDialog(
+            selectedLanguage = galleryLanguage,
+            onSelectLanguage = { galleryLanguage = it },
+            onDismiss = { showLanguagePicker = false },
+        )
     }
 
     if (showStandardConfirm) {
@@ -369,9 +500,9 @@ fun SynneraComponentGallery(
     if (showDangerConfirm) {
         SynneraConfirmDialog(
             title = "Delete draft?",
-            message = "This demonstrates the dangerous confirmation dialog style.",
+            message = "This demonstrates the destructive confirmation dialog style.",
             confirmText = "Delete",
-            isDangerous = true,
+            style = SynneraConfirmDialogStyle.Destructive,
             onConfirm = {
                 dialogStatus = "Dangerous dialog confirmed"
                 showDangerConfirm = false

@@ -1,9 +1,15 @@
 package com.synnera.party.feature.profile.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,18 +17,27 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.synnera.core.auth.R as AuthR
 import com.synnera.core.auth.SignOutConfirmDialog
 import com.synnera.core.auth.toLabelStringRes
 import com.synnera.core.designsystem.R as DesignSystemR
 import com.synnera.core.designsystem.component.SynneraCard
 import com.synnera.core.designsystem.component.SynneraKeyValueRow
+import com.synnera.core.designsystem.component.SynneraLanguagePickerDialog
 import com.synnera.core.designsystem.component.SynneraPlaceholderDestination
 import com.synnera.core.designsystem.component.SynneraSecondaryButton
+import com.synnera.core.designsystem.component.displayLabel
 import com.synnera.core.designsystem.theme.SynneraTheme
+import com.synnera.core.domain.AppLanguage
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.SynneraEnvironment
 import com.synnera.core.domain.UserProfile
@@ -30,7 +45,8 @@ import com.synnera.party.R
 
 /**
  * Party Profile placeholder screen holding account details, environment/backend info,
- * the Sign out button (with logout confirmation), and optional flavor-specific extra actions.
+ * the in-app Language setting row, Sign out (with logout confirmation), and optional
+ * flavor-specific extra actions.
  */
 @Composable
 fun PartyProfilePlaceholderScreen(
@@ -39,10 +55,13 @@ fun PartyProfilePlaceholderScreen(
     backendProjectId: String?,
     onSignOutClick: () -> Unit,
     modifier: Modifier = Modifier,
+    currentLanguage: AppLanguage = AppLanguage.SYSTEM,
+    onLanguageSelected: (AppLanguage) -> Unit = {},
     extraActions: (@Composable () -> Unit)? = null,
 ) {
     val spacing = SynneraTheme.spacing
     var showSignOutConfirmation by rememberSaveable { mutableStateOf(false) }
+    var showLanguagePicker by rememberSaveable { mutableStateOf(false) }
 
     val environmentLabel = when (appInfo.environment) {
         SynneraEnvironment.TEST -> stringResource(id = DesignSystemR.string.environment_test)
@@ -52,6 +71,7 @@ fun PartyProfilePlaceholderScreen(
         ?: profile.email?.takeIf { it.isNotBlank() }
         ?: stringResource(id = AuthR.string.auth_signed_in_unavailable)
     val roleLabel = stringResource(id = profile.role.toLabelStringRes())
+    val languageLabel = currentLanguage.displayLabel()
 
     if (showSignOutConfirmation) {
         SignOutConfirmDialog(
@@ -62,6 +82,14 @@ fun PartyProfilePlaceholderScreen(
             onDismiss = {
                 showSignOutConfirmation = false
             },
+        )
+    }
+
+    if (showLanguagePicker) {
+        SynneraLanguagePickerDialog(
+            selectedLanguage = currentLanguage,
+            onSelectLanguage = onLanguageSelected,
+            onDismiss = { showLanguagePicker = false },
         )
     }
 
@@ -108,6 +136,49 @@ fun PartyProfilePlaceholderScreen(
                         ?: stringResource(id = DesignSystemR.string.backend_not_connected),
                     valueTestTag = "party_profile_backend_project",
                 )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clip(MaterialTheme.shapes.medium)
+                        .testTag("party_profile_language_row")
+                        .clickable { showLanguagePicker = true }
+                        .padding(vertical = spacing.small),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                ) {
+                    Icon(
+                        painter = painterResource(id = DesignSystemR.drawable.ic_synnera_language),
+                        contentDescription = stringResource(id = DesignSystemR.string.cd_change_language),
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Text(
+                        text = stringResource(id = DesignSystemR.string.label_language),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(0.45f),
+                    )
+                    Text(
+                        text = languageLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier
+                            .weight(0.55f)
+                            .testTag("party_profile_language_value"),
+                    )
+                    Icon(
+                        painter = painterResource(id = DesignSystemR.drawable.ic_synnera_chevron_right),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 

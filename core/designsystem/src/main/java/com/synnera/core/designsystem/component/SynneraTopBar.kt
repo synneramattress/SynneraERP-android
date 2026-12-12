@@ -31,9 +31,61 @@ data class SynneraTopBarAction(
     val contentDescription: String,
     val showBadge: Boolean = false,
     val badgeCount: Int? = null,
+    val badgeTestTag: String? = null,
     val testTag: String? = null,
     val onClick: () -> Unit,
 )
+
+/**
+ * Builds a standard top-bar notification bell [SynneraTopBarAction] with a numeric badge count.
+ * At [count] <= 0 the badge stays hidden; 1..99 displays the number; >99 displays "99+".
+ */
+fun synneraNotificationBellAction(
+    count: Int,
+    contentDescription: String,
+    onClick: () -> Unit,
+    id: String = "notifications",
+    testTag: String? = "synnera_top_bar_notifications",
+    badgeTestTag: String? = "synnera_top_bar_notifications_badge",
+): SynneraTopBarAction = SynneraTopBarAction(
+    id = id,
+    iconRes = R.drawable.ic_synnera_notifications,
+    contentDescription = contentDescription,
+    showBadge = false,
+    badgeCount = count.takeIf { it > 0 },
+    badgeTestTag = badgeTestTag,
+    testTag = testTag,
+    onClick = onClick,
+)
+
+/**
+ * Convenience overload of [SynneraTopBar] that adds a count-badged notifications bell action
+ * ahead of any [trailingActions].
+ */
+@Composable
+fun SynneraTopBar(
+    title: String,
+    notificationCount: Int,
+    notificationContentDescription: String,
+    onNotificationClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onBackClick: (() -> Unit)? = null,
+    notificationTestTag: String? = "synnera_top_bar_notifications",
+    trailingActions: List<SynneraTopBarAction> = emptyList(),
+) {
+    val bellAction = synneraNotificationBellAction(
+        count = notificationCount,
+        contentDescription = notificationContentDescription,
+        onClick = onNotificationClick,
+        testTag = notificationTestTag,
+    )
+    SynneraTopBar(
+        title = title,
+        modifier = modifier,
+        onBackClick = onBackClick,
+        actions = listOf(bellAction) + trailingActions,
+    )
+}
 
 /**
  * Reusable Synnera top app bar driven purely by plain data and callbacks.
@@ -82,17 +134,19 @@ fun SynneraTopBar(
                         .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                         .then(if (action.testTag != null) Modifier.testTag(action.testTag) else Modifier),
                 ) {
-                    if (action.showBadge || (action.badgeCount != null && action.badgeCount > 0)) {
+                    val count = action.badgeCount ?: 0
+                    if (count > 0 || action.showBadge) {
                         BadgedBox(
                             badge = {
-                                val count = action.badgeCount
-                                if (count != null && count > 0) {
-                                    Badge {
-                                        Text(
-                                            text = if (count > 99) "99+" else count.toString(),
-                                            maxLines = 1,
-                                        )
-                                    }
+                                if (count > 0) {
+                                    SynneraCountBadge(
+                                        count = count,
+                                        modifier = if (action.badgeTestTag != null) {
+                                            Modifier.testTag(action.badgeTestTag)
+                                        } else {
+                                            Modifier
+                                        },
+                                    )
                                 } else {
                                     Badge()
                                 }

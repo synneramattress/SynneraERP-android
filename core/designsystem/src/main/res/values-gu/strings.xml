@@ -25,4 +25,13 @@
     <string name="backend_not_connected">હજી કનેક્ટ થયું નથી</string>
     <string name="placeholder_comes_in_later_part">આ સ્ક્રીન આગળના ભાગમાં આવશે</string>
     <string name="placeholder_badge_coming_soon">ટૂંક સમયમાં</string>
+    <string name="label_language">ભાષા</string>
+    <string name="language_picker_title">ભાષા પસંદ કરો</string>
+    <string name="language_option_system">સિસ્ટમ ડિફૉલ્ટ</string>
+    <string name="language_option_english">English</string>
+    <string name="language_option_hindi">हिन्दी (Hindi)</string>
+    <string name="language_option_gujarati">ગુજરાતી (Gujarati)</string>
+    <string name="cd_change_language">ભાષા બદલો</string>
+    <string name="badge_count_overflow">99+</string>
+    <string name="cd_badge_count">%1$s વાંચવાના બાકી</string>
 </resources>

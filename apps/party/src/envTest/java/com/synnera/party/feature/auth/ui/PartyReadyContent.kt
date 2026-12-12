@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.rememberNavController
 import com.synnera.core.designsystem.component.SynneraTextButton
+import com.synnera.core.domain.AppLanguage
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.VerifiedSessionAccess
 import com.synnera.party.R
@@ -31,6 +32,8 @@ internal fun PartyReadyContent(
     backendProjectId: String?,
     onSignOutClick: () -> Unit,
     modifier: Modifier = Modifier,
+    currentLanguage: AppLanguage = AppLanguage.SYSTEM,
+    onLanguageSelected: (AppLanguage) -> Unit = {},
 ) {
     val navController = rememberNavController()
     var showSecurityCheck by rememberSaveable { mutableStateOf(false) }
@@ -51,6 +54,8 @@ internal fun PartyReadyContent(
             backendProjectId = backendProjectId,
             onSignOutClick = onSignOutClick,
             navController = navController,
+            currentLanguage = currentLanguage,
+            onLanguageSelected = onLanguageSelected,
             modifier = modifier,
             profileExtraActions = {
                 SynneraTextButton(

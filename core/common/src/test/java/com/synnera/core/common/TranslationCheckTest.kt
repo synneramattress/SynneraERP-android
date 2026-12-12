@@ -120,4 +120,81 @@ class TranslationCheckTest {
             }
         }
     }
+
+    @Test
+    fun composeUiCodeUsesStringResourcesInsteadOfHardcodedLiterals() {
+        val root = findProjectRoot()
+        val rootsToScan = listOf(File(root, "core"), File(root, "apps"))
+        val excludedDirNames = setOf(
+            "build",
+            ".gradle",
+            "test",
+            "testEnvTest",
+            "testEnvMain",
+            "androidTest",
+            "gallery",
+        )
+
+        val hardcodedPattern = Regex(
+            pattern = """(?:\bText\s*\(\s*"[^"\\]+"|\bText\s*\([^)]*?\btext\s*=\s*"[^"\\]+"|\b(?:label|title|subtitle|message|placeholder|hint|supportingText|errorText|confirmText|cancelText|actionLabel|partReference|contentDescription)\s*=\s*"[^"\\]+")""",
+            options = setOf(RegexOption.DOT_MATCHES_ALL),
+        )
+
+        val violations = mutableListOf<String>()
+
+        for (scanRoot in rootsToScan) {
+            if (!scanRoot.exists()) continue
+            scanRoot.walkTopDown()
+                .onEnter { dir -> dir.name !in excludedDirNames }
+                .filter { it.isFile && it.extension == "kt" }
+                .forEach { file ->
+                    val raw = file.readText()
+                    if (!raw.contains("@Composable")) return@forEach
+
+                    val cleaned = stripPreviewFunctions(stripComments(raw))
+                    hardcodedPattern.findAll(cleaned).forEach { match ->
+                        val lineNo = cleaned.substring(0, match.range.first).count { it == '\n' } + 1
+                        val snippet = match.value.replace('\n', ' ').take(90)
+                        violations += "${file.relativeTo(root)}:$lineNo -> $snippet"
+                    }
+                }
+        }
+
+        assertTrue(
+            "Found hard-coded UI string literal(s) in Compose code. Move them to strings.xml (EN/HI/GU):\n" +
+                violations.joinToString("\n"),
+            violations.isEmpty(),
+        )
+    }
+
+    private fun stripComments(content: String): String {
+        val withoutBlockComments = content.replace(Regex("/\\*[\\s\\S]*?\\*/")) { match ->
+            match.value.replace(Regex("[^\\n]"), " ")
+        }
+        return withoutBlockComments.lines().joinToString("\n") { line ->
+            val idx = line.indexOf("//")
+            if (idx >= 0) line.substring(0, idx) else line
+        }
+    }
+
+    private fun stripPreviewFunctions(content: String): String {
+        val previewRegex = Regex("""@Preview(?:\([^)]*\))?[\s\S]*?\bfun\s+[A-Za-z0-9_]+\s*\([^)]*\)\s*\{""")
+        val chars = content.toCharArray()
+        for (match in previewRegex.findAll(content)) {
+            var depth = 1
+            var i = match.range.last + 1
+            while (i < chars.size && depth > 0) {
+                when (chars[i]) {
+                    '{' -> depth++
+                    '}' -> depth--
+                }
+                if (chars[i] != '\n') chars[i] = ' '
+                i++
+            }
+            for (j in match.range) {
+                if (chars[j] != '\n') chars[j] = ' '
+            }
+        }
+        return String(chars)
+    }
 }

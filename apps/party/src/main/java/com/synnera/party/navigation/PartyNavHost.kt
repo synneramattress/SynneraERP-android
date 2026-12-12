@@ -35,6 +35,7 @@ import com.synnera.core.designsystem.component.SynneraPlaceholderDestination
 import com.synnera.core.designsystem.component.SynneraTopBar
 import com.synnera.core.designsystem.component.SynneraTopBarAction
 import com.synnera.core.designsystem.theme.SynneraTheme
+import com.synnera.core.domain.AppLanguage
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.VerifiedSessionAccess
 import com.synnera.party.R
@@ -57,6 +58,9 @@ fun PartyNavHost(
     onSignOutClick: () -> Unit,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
+    currentLanguage: AppLanguage = AppLanguage.SYSTEM,
+    onLanguageSelected: (AppLanguage) -> Unit = {},
+    notificationCount: Int = 0,
     profileExtraActions: (@Composable () -> Unit)? = null,
 ) {
     val spacing = SynneraTheme.spacing
@@ -72,20 +76,7 @@ fun PartyNavHost(
         stringResource(id = currentDestination.labelRes)
     }
 
-    val topBarActions = listOf(
-        SynneraTopBarAction(
-            id = "notifications",
-            iconRes = DesignSystemR.drawable.ic_synnera_notifications,
-            contentDescription = stringResource(id = R.string.party_nav_notifications),
-            testTag = "party_top_bar_notifications",
-            onClick = {
-                if (currentDestination != PartyDestination.Notifications) {
-                    navController.navigate(PartyDestination.Notifications.route) {
-                        launchSingleTop = true
-                    }
-                }
-            },
-        ),
+    val trailingTopBarActions = listOf(
         SynneraTopBarAction(
             id = "profile",
             iconRes = DesignSystemR.drawable.ic_synnera_profile,
@@ -137,12 +128,22 @@ fun PartyNavHost(
         topBar = {
             SynneraTopBar(
                 title = topBarTitle,
+                notificationCount = notificationCount,
+                notificationContentDescription = stringResource(id = R.string.party_nav_notifications),
+                onNotificationClick = {
+                    if (currentDestination != PartyDestination.Notifications) {
+                        navController.navigate(PartyDestination.Notifications.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                },
+                notificationTestTag = "party_top_bar_notifications",
                 onBackClick = if (isSecondLevel) {
                     { navController.popBackStack() }
                 } else {
                     null
                 },
-                actions = topBarActions,
+                trailingActions = trailingTopBarActions,
             )
         },
         bottomBar = {
@@ -269,6 +270,8 @@ fun PartyNavHost(
                         profile = access.profile,
                         backendProjectId = backendProjectId,
                         onSignOutClick = onSignOutClick,
+                        currentLanguage = currentLanguage,
+                        onLanguageSelected = onLanguageSelected,
                         extraActions = profileExtraActions,
                     )
                 }

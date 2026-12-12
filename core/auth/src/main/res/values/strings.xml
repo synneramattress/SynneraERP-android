@@ -45,4 +45,5 @@
     <string name="auth_role_word_employee">employee</string>
     <string name="auth_sign_out_confirm_title">Sign out?</string>
     <string name="auth_sign_out_confirm_message">You will need to log in again to use Synnera.</string>
+    <string name="auth_action_language_with_current">%1$s: %2$s</string>
 </resources>

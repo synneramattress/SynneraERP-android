@@ -15,10 +15,12 @@ import androidx.compose.ui.test.performScrollTo
 import com.synnera.core.auth.LoginUiState
 import com.synnera.core.auth.SessionBlockReason
 import com.synnera.core.auth.SessionUiState
+import com.synnera.core.designsystem.component.SynneraLocalizedContent
 import com.synnera.core.designsystem.theme.SynneraTheme
 import com.synnera.core.domain.AccessDecision
 import com.synnera.core.domain.AccessGuard
 import com.synnera.core.domain.AccountStatus
+import com.synnera.core.domain.AppLanguage
 import com.synnera.core.domain.SynneraAppInfo
 import com.synnera.core.domain.SynneraAppType
 import com.synnera.core.domain.SynneraEnvironment
@@ -279,5 +281,57 @@ class PartyNavigationUiTest {
         composeRule.onNodeWithTag("party_bottom_tab_party_home").assertIsSelected()
         composeRule.onNodeWithText("Dealer Beta").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("party_orders_screen").assertDoesNotExist()
+    }
+
+    @Test
+    fun switchingLanguageFromProfileImmediatelyUpdatesBottomBarAndStaysOnProfile() {
+        var currentLanguage by mutableStateOf(AppLanguage.ENGLISH)
+        val access = verifiedPartyAccess()
+
+        composeRule.setContent {
+            SynneraLocalizedContent(
+                language = currentLanguage,
+                systemLanguageTag = "en-IN",
+            ) {
+                SynneraTheme {
+                    PartyNavHost(
+                        appInfo = partyAppInfo,
+                        access = access,
+                        backendProjectId = "synneraerp-test",
+                        onSignOutClick = {},
+                        currentLanguage = currentLanguage,
+                        onLanguageSelected = { currentLanguage = it },
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+
+        // Open Profile from top bar
+        composeRule.onNodeWithTag("party_top_bar_profile").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("party_profile_screen").assertIsDisplayed()
+        composeRule.onNodeWithText("Orders").assertIsDisplayed()
+
+        // Open Language picker from Profile and pick Hindi
+        composeRule.onNodeWithTag("party_profile_language_row").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("synnera_language_option_hi").performClick()
+        composeRule.waitForIdle()
+
+        // Still on Profile and signed in; bottom bar & Profile labels immediately re-drew in Hindi
+        composeRule.onNodeWithTag("party_profile_screen").assertIsDisplayed()
+        composeRule.onNodeWithText("ऑर्डर").assertIsDisplayed()
+        composeRule.onNodeWithText("भाषा").performScrollTo().assertIsDisplayed()
+
+        // Switch to Gujarati
+        composeRule.onNodeWithTag("party_profile_language_row").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("synnera_language_option_gu").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("party_profile_screen").assertIsDisplayed()
+        composeRule.onNodeWithText("ઓર્ડર").assertIsDisplayed()
+        composeRule.onNodeWithText("ભાષા").performScrollTo().assertIsDisplayed()
     }
 }

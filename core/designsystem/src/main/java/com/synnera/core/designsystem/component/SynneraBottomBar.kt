@@ -114,7 +114,7 @@ private fun SynneraBottomBarCell(
 
     Column(
         modifier = modifier
-            .defaultMinSize(minWidth = 48.dp, minHeight = 56.dp)
+            .defaultMinSize(minWidth = 48.dp, minHeight = 60.dp)
             .clip(MaterialTheme.shapes.medium)
             .semantics(mergeDescendants = true) {
                 contentDescription = item.contentDescription
