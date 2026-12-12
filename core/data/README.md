@@ -1,13 +1,14 @@
 # :core:data
 
-Android library for Synnera's shared data access layer.
+Android library for Synnera's shared data access and Firebase layer.
 
-## What goes here (in later parts)
-- Repository **implementations** for the interfaces defined in `:core:domain`
-- Firebase / Firestore data sources (starting in Phase 2)
-- Local storage and caching helpers
+## What lives here
+- Firebase SDK dependencies (`firebase-bom`, `firebase-auth`, `firebase-firestore` only)
+- `SynneraFirebaseBackendReader` — reads the connected Firebase project ID and returns pure-Kotlin `SynneraBackendInfo`
+- `res/raw/keep.xml` — preserves Google Services generated string resources during R8 resource shrinking
+- Future repository **implementations**, Firestore data sources, and local storage
 
 ## Rules
 - May depend only on `:core:domain` and `:core:common`.
 - Must never depend on `:core:designsystem`, any `:apps:*` module, or `:app`.
-- Currently an empty skeleton in Phase 1, Part 1.2 (no Firebase or business code yet).
+- **All `com.google.firebase.*` imports stay strictly inside `:core:data`** (enforced automatically by `ArchitectureBoundaryTest`).

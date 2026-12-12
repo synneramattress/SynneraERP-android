@@ -284,6 +284,27 @@ class ArchitectureBoundaryTest {
         }
     }
 
+    @Test
+    fun onlyCoreDataMayImportFirebase() {
+        val root = findProjectRoot()
+        val modules = parseIncludedModules(root)
+
+        for (module in modules) {
+            if (module == ":core:data") continue
+            val sourceFiles = collectMainSourceFiles(moduleDirectory(root, module))
+            for (file in sourceFiles) {
+                val imports = extractImports(file)
+                for (imp in imports) {
+                    assertFalse(
+                        "Firebase boundary violation in ${file.relativeTo(root)}: " +
+                            "only :core:data may import com.google.firebase (found '$imp' in $module)",
+                        imp == "com.google.firebase" || imp.startsWith("com.google.firebase."),
+                    )
+                }
+            }
+        }
+    }
+
     private fun extractImports(file: File): List<String> {
         val content = stripComments(file.readText())
         val regex = Regex("""^\s*import\s+([A-Za-z0-9_.*]+)""", RegexOption.MULTILINE)

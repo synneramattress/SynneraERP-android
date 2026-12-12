@@ -55,13 +55,22 @@ fun FoundationPlaceholderScreen(
     appInfo: SynneraAppInfo,
     modifier: Modifier = Modifier,
     themeMode: SynneraThemeMode? = null,
+    backendProjectId: String? = null,
 ) {
     if (themeMode != null) {
         SynneraTheme(mode = themeMode) {
-            FoundationPlaceholderContent(appInfo = appInfo, modifier = modifier)
+            FoundationPlaceholderContent(
+                appInfo = appInfo,
+                backendProjectId = backendProjectId,
+                modifier = modifier,
+            )
         }
     } else {
-        FoundationPlaceholderContent(appInfo = appInfo, modifier = modifier)
+        FoundationPlaceholderContent(
+            appInfo = appInfo,
+            backendProjectId = backendProjectId,
+            modifier = modifier,
+        )
     }
 }
 
@@ -69,6 +78,7 @@ fun FoundationPlaceholderScreen(
 @Composable
 private fun FoundationPlaceholderContent(
     appInfo: SynneraAppInfo,
+    backendProjectId: String?,
     modifier: Modifier = Modifier,
 ) {
     val isTestEnvironment = appInfo.environment == SynneraEnvironment.TEST
@@ -185,6 +195,12 @@ private fun FoundationPlaceholderContent(
                             label = stringResource(id = R.string.label_application_id),
                             value = appInfo.applicationId,
                             valueTestTag = "application_id_value",
+                        )
+                        SynneraKeyValueRow(
+                            label = stringResource(id = R.string.label_backend_project),
+                            value = backendProjectId?.takeIf { it.isNotBlank() }
+                                ?: stringResource(id = R.string.backend_not_connected),
+                            valueTestTag = "backend_project_value",
                         )
                     }
 

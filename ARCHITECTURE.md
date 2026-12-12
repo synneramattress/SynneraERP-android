@@ -8,9 +8,9 @@ This document defines the module structure, boundaries, and working rules for al
 
 | Module | Type | Responsibility |
 | :--- | :--- | :--- |
-| `:core:domain` | Pure Kotlin / JVM library | Shared pure-Kotlin types (`SynneraResult`, `SynneraAppInfo`, `SynneraEnvironment`, `SynneraVersionFormatter`), plus future business models, business rules, repository **interfaces**, and use cases. Zero Android, Compose, or Firebase code. |
-| `:core:common` | Android library | Shared Android-specific helpers, base manifest theme (`Theme.Synnera`), and architecture/translation tests. |
-| `:core:data` | Android library | Future repository **implementations**, Firebase / Firestore data access, and local storage. |
+| `:core:domain` | Pure Kotlin / JVM library | Shared pure-Kotlin types (`SynneraResult`, `SynneraAppInfo`, `SynneraEnvironment`, `SynneraVersionFormatter`, `SynneraBackendInfo`), plus future business models, business rules, repository **interfaces**, and use cases. Zero Android, Compose, or Firebase code. |
+| `:core:common` | Android library | Shared Android-specific helpers, base manifest theme (`Theme.Synnera`), and architecture/translation/Firebase-guard tests. |
+| `:core:data` | Android library | Firebase integration (`firebase-auth`, `firebase-firestore` via BoM), `SynneraFirebaseBackendReader`, plus future repository **implementations** and local storage. All `com.google.firebase.*` imports live strictly here. |
 | `:core:designsystem` | Android library | Official Synnera brand theme (`SynneraTheme`, Light/Dark/System modes, `#330066` purple, `#FFD700` gold, `SynneraExtendedColors`, spacing, shapes, system-font typography), reusable Compose UI component library (buttons, text/search fields, cards, section headers, key-value rows, status badges, loading/error/empty/result state views, dialogs, `SynneraScreen`), shared placeholder screen, and test-only `SynneraComponentGallery`. |
 | `:apps:party` | Android app | Synnera Party app (`com.synnera.party` / `com.synnera.party.test`). |
 | `:apps:admin` | Android app | Synnera Admin app (`com.synnera.admin` / `com.synnera.admin.test`). |
@@ -31,6 +31,7 @@ This document defines the module structure, boundaries, and working rules for al
    - `:core:designsystem` may depend **only** on `:core:domain` and `:core:common`.
 4. **No circular dependencies:** Module A may never depend on Module B if B (directly or indirectly) depends on A.
 5. **Write shared code once:** Brand colors, typography, shapes, spacing, and shared infrastructure live in `:core:*` and are never duplicated inside individual apps. No app may define its own `ColorScheme` or `Typography`.
+6. **Firebase stays strictly inside `:core:data`:** No module outside `:core:data` may import `com.google.firebase.*`. Each app applies the Google Services plugin only once its `src/envTest/google-services.json` and `src/envMain/google-services.json` files are added, and `FirebaseConfigGuardTest` enforces that Test and Main never share the same Firebase `project_id`.
 
 These rules are verified automatically on every `./gradlew testDebugUnitTest` run by `ArchitectureBoundaryTest`.
 

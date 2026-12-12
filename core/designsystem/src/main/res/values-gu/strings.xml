@@ -21,4 +21,6 @@
     <string name="cd_search_icon">શોધો</string>
     <string name="hint_search">શોધો</string>
     <string name="action_open_component_gallery">કમ્પોનન્ટ ગેલેરી</string>
+    <string name="label_backend_project">બેકએન્ડ પ્રોજેક્ટ</string>
+    <string name="backend_not_connected">હજી કનેક્ટ થયું નથી</string>
 </resources>

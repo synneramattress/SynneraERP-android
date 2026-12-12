@@ -21,4 +21,6 @@
     <string name="cd_search_icon">Search</string>
     <string name="hint_search">Search</string>
     <string name="action_open_component_gallery">Component gallery</string>
+    <string name="label_backend_project">Backend project</string>
+    <string name="backend_not_connected">Not connected yet</string>
 </resources>

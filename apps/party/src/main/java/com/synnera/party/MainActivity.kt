@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.synnera.core.data.SynneraFirebaseBackendReader
 import com.synnera.core.designsystem.FoundationPlaceholderScreen
 import com.synnera.core.designsystem.theme.SynneraTheme
 import com.synnera.core.domain.SynneraAppInfo
@@ -13,6 +14,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val backendInfo = SynneraFirebaseBackendReader.readBackendInfo(this)
         val appInfo = SynneraAppInfo(
             appName = getString(R.string.app_name),
             applicationId = BuildConfig.APPLICATION_ID,
@@ -22,7 +24,10 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             SynneraTheme {
-                FoundationPlaceholderScreen(appInfo = appInfo)
+                FoundationPlaceholderScreen(
+                    appInfo = appInfo,
+                    backendProjectId = backendInfo.projectId,
+                )
             }
         }
     }

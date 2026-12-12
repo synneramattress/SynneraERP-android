@@ -11,8 +11,8 @@ android {
     applicationId = "com.synnera.party"
     minSdk = 26
     targetSdk = 36
-    versionCode = 4
-    versionName = "0.1.4"
+    versionCode = 5
+    versionName = "0.1.5"
   }
 
   val testKeystoreFile = rootProject.file("signing/synnera-test.jks")
@@ -76,7 +76,15 @@ android {
 dependencies {
   implementation(project(":core:domain"))
   implementation(project(":core:common"))
+  implementation(project(":core:data"))
   implementation(project(":core:designsystem"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.activity.compose)
+}
+
+if (
+  file("src/envTest/google-services.json").exists() &&
+  file("src/envMain/google-services.json").exists()
+) {
+  apply(plugin = "com.google.gms.google-services")
 }

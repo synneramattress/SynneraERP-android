@@ -333,4 +333,33 @@ class SynneraComponentsUiTest {
 
         composeTestRule.onNodeWithTag("foundation_placeholder_card").assertIsDisplayed()
     }
+
+    @Test
+    fun placeholderScreenShowsBackendProjectIdOrNotConnectedFallback() {
+        var projectId by mutableStateOf<String?>(null)
+
+        composeTestRule.setContent {
+            SynneraTheme {
+                FoundationPlaceholderScreen(
+                    appInfo = SynneraAppInfo(
+                        appName = "Synnera Party (Test)",
+                        applicationId = "com.synnera.party.test",
+                        environment = SynneraEnvironment.TEST,
+                        versionName = "0.1.5",
+                        versionCode = 5,
+                    ),
+                    backendProjectId = projectId,
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithText("Backend project").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText("Not connected yet").performScrollTo().assertIsDisplayed()
+
+        composeTestRule.runOnIdle { projectId = "synneraerp-test" }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithText("synneraerp-test").performScrollTo().assertIsDisplayed()
+    }
 }
